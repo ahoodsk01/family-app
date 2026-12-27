@@ -5,31 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تطبيق العائلة</title>
 <style>
-body{font-family:system-ui;background:#f6f6f6;padding:16px}
-.card{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px}
-#status{font-weight:bold}
+*{box-sizing:border-box}
+body{font-family:system-ui;background:#f0f2f5;margin:0;padding:16px}
+.top{background:#111;color:#fff;padding:18px;border-radius:20px;text-align:center}
+.top h1{margin:0;font-size:24px}
+#status{margin-top:8px;font-weight:bold;color:#7CFC9A}
+.card{background:#fff;padding:16px;border-radius:20px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size:16px}
+.addBtn{width:100%;padding:14px;border-radius:12px;border:none;background:#111;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
+ul{padding:0;margin:14px 0 0}
+li{background:#f6f6f6;padding:13px 12px;border-radius:12px;margin-top:8px;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.del{background:#ff3b30;color:#fff;border:none;padding:8px 12px;border-radius:10px}
+.empty{text-align:center;color:#999;padding:20px}
 #debug{color:red;white-space:pre-wrap;background:#ffecec;padding:10px;border-radius:10px;margin-top:10px;display:none}
-input,button{padding:12px;border-radius:10px;border:1px solid #ddd;width:100%;margin-top:8px;font-size:16px}
-button{background:#111;color:#fff;border:none}
-li{background:#f1f1f1;padding:10px;border-radius:10px;margin-top:8px;list-style:none}
 </style>
 </head>
 <body>
-<div class="card">
-<h2>👨‍👩‍👧‍👦 تطبيق العائلة</h2>
+<div class="top">
+<h1>👨‍👩‍👧‍👦 تطبيق العائلة</h1>
 <div id="status">جاري الاتصال...</div>
 <div id="debug"></div>
 </div>
 <div class="card">
 <input id="taskInput" placeholder="اكتب مهمة جديدة...">
-<button onclick="addTask()">إضافة</button>
+<button class="addBtn" onclick="addTask()">+ إضافة المهمة</button>
 <ul id="list"></ul>
+<div id="empty" class="empty">لا توجد مهام بعد</div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 const debugEl = document.getElementById('debug');
-function showErr(e){ debugEl.style.display='block'; debugEl.textContent='خطأ Firebase:\n'+e.message+'\n'+e.code; document.getElementById('status').textContent='❌ فيه خطأ'; }
+function showErr(e){ debugEl.style.display='block'; debugEl.textContent='خطأ:\n'+e.message; document.getElementById('status').textContent='❌ فيه خطأ'; }
 try{
 const firebaseConfig = {
 apiKey: "AIzaSyCAx6oFiZtMlViaDPN-KNw1Z5GVxJlBP8g",
@@ -49,10 +56,13 @@ document.getElementById('status').textContent='✅ متصل مع كل الجوا
 const data = snap.val()||{};
 const list = document.getElementById('list');
 list.innerHTML='';
+document.getElementById('empty').style.display = Object.keys(data).length ? 'none':'block';
 Object.entries(data).forEach(([id,v])=>{
 const li=document.createElement('li');
-li.textContent=v.text;
-li.onclick=()=>remove(ref(db,'tasks/'+id));
+const span=document.createElement('span'); span.textContent=v.text;
+const b=document.createElement('button'); b.textContent='حذف'; b.className='del';
+b.onclick=()=>remove(ref(db,'tasks/'+id));
+li.appendChild(span); li.appendChild(b);
 list.appendChild(li);
 });
 }, (e)=>showErr(e));
