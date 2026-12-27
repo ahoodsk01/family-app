@@ -2,77 +2,141 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطبيق العائلة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عائلتي</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:system-ui;background:#f0f2f5;margin:0;padding:16px}
-.top{background:#111;color:#fff;padding:18px;border-radius:20px;text-align:center}
-.top h1{margin:0;font-size:24px}
-#status{margin-top:8px;font-weight:bold;color:#7CFC9A}
-.card{background:#fff;padding:16px;border-radius:20px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size:16px}
-.addBtn{width:100%;padding:14px;border-radius:12px;border:none;background:#111;color:#fff;font-size:17px;font-weight:bold;margin-top:10px}
-ul{padding:0;margin:14px 0 0}
-li{background:#f6f6f6;padding:13px 12px;border-radius:12px;margin-top:8px;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px}
-.del{background:#ff3b30;color:#fff;border:none;padding:8px 12px;border-radius:10px}
-.empty{text-align:center;color:#999;padding:20px}
-#debug{color:red;white-space:pre-wrap;background:#ffecec;padding:10px;border-radius:10px;margin-top:10px;display:none}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;min-height:100vh;color:#2D2A32;padding:14px;background:linear-gradient(160deg,#FFD6E8 0%,#FFE8C9 30%,#D6F0FF 60%,#E2D6FF 100%);background-attachment:fixed}
+.header{background:rgba(255,255,255,.85);border-radius:24px;padding:22px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.header h1{margin:0;font-size:30px}
+.header p{margin:6px 0 0;color:#777}
+.card{background:rgba(255,255,255,.9);border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 8px 25px rgba(0,0,0,.07)}
+button{border:0;border-radius:14px;padding:12px 14px;font-weight:bold;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,#FF6B9D,#FF8A00);color:white}
+.btn-blue{background:#6C5CE7;color:white}
+.btn-green{background:#00B894;color:white}
+.btn-red{background:#FF7675;color:white}
+.btn-light{background:#F1F2F6;color:#333}
+input{padding:13px;border:2px solid #FFE0E6;border-radius:14px;font-size:15px;width:100%;background:white;outline:none}
+input:focus{border-color:#FF6B9D}
+.tab{flex:1;padding:11px;background:white;border-radius:14px;text-align:center;font-weight:bold;cursor:pointer;border:2px solid #FFE0E6;font-size:13px}
+.tab.active{background:#6C5CE7;color:white;border-color:#6C5CE7}
+.task{display:flex;align-items:center;gap:10px;background:white;border:2px solid #FFF0F3;border-radius:16px;padding:13px;margin-top:10px}
+.task.done{background:#E8F8F0;border-color:#A8E6CF;opacity:.85}
+.task input[type=checkbox]{width:24px;height:24px;accent-color:#00B894;flex-shrink:0}
+.task b{flex:1;font-size:15px}
+.points{background:linear-gradient(135deg,#FFD93D,#FF8A00);color:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.progress{height:14px;background:#FFE0E6;border-radius:20px;overflow:hidden;margin-top:12px}
+.bar{height:100%;background:linear-gradient(90deg,#00B894,#00CEC9);width:0%;transition:.4s}
+.small{font-size:13px;color:#777;margin-top:8px;text-align:center}
+.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.badge{display:inline-block;background:#FFF0F3;color:#D63031;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.empty{text-align:center;padding:25px 10px;color:#888}
+.empty span{font-size:45px;display:block}
+.parent-box{background:#FFF9DB;border:2px dashed #FDCB6E}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1}
+.kid-btn{padding:10px 16px;border-radius:20px;background:#F1F2F6;border:0;font-weight:bold}
+.kid-btn.active{background:#FF6B9D;color:white}
+.locked{opacity:.6}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>👨‍👩‍👧‍👦 تطبيق العائلة</h1>
-<div id="status">جاري الاتصال...</div>
-<div id="debug"></div>
+<div class="header">
+<h1>🌙 عائلتي 🌸</h1>
+<p>مهامنا اليومية - نكبر مع بعض بحب</p>
+<span class="badge">✅ متصل مع كل الجوالات</span>
 </div>
+
 <div class="card">
-<input id="taskInput" placeholder="اكتب مهمة جديدة...">
-<button class="addBtn" onclick="addTask()">+ إضافة المهمة</button>
-<ul id="list"></ul>
-<div id="empty" class="empty">لا توجد مهام بعد</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b>👧👦 أطفالنا:</b><button class="btn-blue" style="padding:8px 12px;font-size:13px" onclick="openParent()">🔐 الأب والأم</button></div>
+<div id="kids" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
+<div id="addKidRow" style="display:none;margin-top:10px">
+<input id="newKid" placeholder="اسم الطفل الجديد...">
+<div class="row"><input id="newKidPin" type="password" inputmode="numeric" placeholder="رقم سري للطفل - مثال 1111"><button class="btn-main" onclick="addKid()">إضافة +</button></div>
+<div class="small">الأب والأم يحطون رقم سري لكل طفل، والطفل يدخل فيه لمهامه</div>
 </div>
+<div class="small" id="parentHint">لإضافة طفل أو مهمة، اضغط 🔐 الأب والأم</div>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="setDay(0,this)">السبت</div><div class="tab" onclick="setDay(1,this)">الأحد</div><div class="tab" onclick="setDay(2,this)">الاثنين</div><div class="tab" onclick="setDay(3,this)">الثلاثاء</div><div class="tab" onclick="setDay(4,this)">الأربعاء</div><div class="tab" onclick="setDay(5,this)">الخميس</div><div class="tab" onclick="setDay(6,this)">الجمعة</div>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="kidName">اختر طفل</b><span class="points" id="dayPoints">0 نقطة اليوم</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="tasks"></div>
+<div class="small" id="weekTotal"></div>
+<div id="kidLockMsg" class="small" style="color:#D63031;font-weight:bold"></div>
+</div>
+
+<div class="card parent-box" id="parentPanel" style="display:none">
+<b>👨‍👩‍👧 لوحة الأب والأم</b>
+<p style="font-size:13px;color:#666">الأب والأم فقط يضيفون مهام ويتحكمون بالأرقام السرية.</p>
+
+<b>🔑 تغيير الرقم السري حق الأب والأم</b>
+<div class="row"><input id="newParentPin" type="password" inputmode="numeric" placeholder="الرقم الجديد..."><button class="btn-blue" onclick="changeParentPin()">تغيير الرقم</button></div>
+
+<div style="margin-top:14px"><b>👧👦 أرقام الأطفال - تغيير:</b></div>
+<div id="kidsPins"></div>
+
+<hr style="margin:16px 0;border:1px dashed #FDCB6E">
+<label style="font-size:13px;font-weight:bold">✏️ اسم المهمة الجديدة</label>
+<input id="taskName" placeholder="مثال: صلاة الفجر - المذاكرة - ترتيب الغرفة..." style="margin-top:6px">
+<div class="row"><input id="taskPoints" type="number" placeholder="النقاط - مثال: 3"><button class="btn-green" onclick="addTask()">➕ إضافة المهمة</button></div>
+<div style="margin-top:16px"><b>📋 المهام الحالية:</b></div>
+<div id="manageTasks"></div>
+<div class="row"><button class="btn-red" onclick="resetWeek()">🗑️ تصفير الأسبوع كامل</button><button class="btn-light" onclick="closeParent()">إغلاق اللوحة</button></div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-const debugEl = document.getElementById('debug');
-function showErr(e){ debugEl.style.display='block'; debugEl.textContent='خطأ:\n'+e.message; document.getElementById('status').textContent='❌ فيه خطأ'; }
-try{
-const firebaseConfig = {
-apiKey: "AIzaSyCAx6oFiZtMlViaDPN-KNw1Z5GVxJlBP8g",
-authDomain: "family-app-b182b.firebaseapp.com",
-databaseURL: "https://family-app-b182b-default-rtdb.firebaseio.com",
-projectId: "family-app-b182b",
-storageBucket: "family-app-b182b.firebasestorage.app",
-messagingSenderId: "268020827445",
-appId: "1:268020827445:web:304b81cccee2ad1a8f387c",
-measurementId: "G-YPGS5PEH0Q"
-};
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const firebaseConfig = {apiKey:"AIzaSyCAx6oFiZtMlViaDPN-KNw1Z5GVxJlBP8g",authDomain:"family-app-b182b.firebaseapp.com",databaseURL:"https://family-app-b182b-default-rtdb.firebaseio.com",projectId:"family-app-b182b",storageBucket:"family-app-b182b.firebasestorage.app",messagingSenderId:"268020827445",appId:"1:268020827445:web:304b81cccee2ad1a8f387c",measurementId:"G-YPGS5PEH0Q"};
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
-const tasksRef = ref(db, 'tasks');
-onValue(tasksRef, (snap)=>{
-document.getElementById('status').textContent='✅ متصل مع كل الجوالات';
-const data = snap.val()||{};
-const list = document.getElementById('list');
-list.innerHTML='';
-document.getElementById('empty').style.display = Object.keys(data).length ? 'none':'block';
-Object.entries(data).forEach(([id,v])=>{
-const li=document.createElement('li');
-const span=document.createElement('span'); span.textContent=v.text;
-const b=document.createElement('button'); b.textContent='حذف'; b.className='del';
-b.onclick=()=>remove(ref(db,'tasks/'+id));
-li.appendChild(span); li.appendChild(b);
-list.appendChild(li);
-});
-}, (e)=>showErr(e));
-window.addTask=()=>{
-const inp=document.getElementById('taskInput');
-if(!inp.value.trim()) return;
-push(tasksRef,{text:inp.value, time:Date.now()}).catch(e=>showErr(e));
-inp.value='';
-};
-}catch(e){ showErr(e); }
+const rootRef = ref(db,'family');
+let tasks=[], kids=[], data={}, parentPin="1234", current='', currentUnlocked='', day=0, isParent=false;
+function kidName(k){ return typeof k==='string'? k : k.name; }
+function kidPin(k){ return typeof k==='string'? '' : (k.pin||''); }
+function key(k,d){return k+'_'+d}
+function save(){ set(rootRef,{tasks,kids,data,parentPin}); }
+onValue(rootRef,(snap)=>{ const v=snap.val()||{}; tasks=v.tasks||[]; kids=(v.kids||[]).map(k=> typeof k==='string'? {name:k,pin:''} : k); data=v.data||{}; parentPin=v.parentPin||"1234"; if(!current && kids[0]) current=kidName(kids[0]); render(); });
+
+window.openParent=()=>{ let pin=prompt("🔐 خاص بالأب والأم فقط\nاكتب الرقم السري:"); if(pin===parentPin){isParent=true;document.getElementById('parentPanel').style.display='block';document.getElementById('addKidRow').style.display='block';document.getElementById('parentHint').innerText='✅ تم فتح لوحة الأب والأم';render();} else if(pin!==null){alert("❌ الرقم السري غلط");} };
+window.closeParent=()=>{isParent=false;document.getElementById('parentPanel').style.display='none';document.getElementById('addKidRow').style.display='none';render();};
+window.changeParentPin=()=>{ let v=document.getElementById('newParentPin').value.trim(); if(v.length<4){alert("الرقم لازم 4 أرقام على الأقل");return;} parentPin=v; document.getElementById('newParentPin').value=''; save(); alert("✅ تم تغيير رقم الأب والأم إلى: "+v); };
+window.changeKidPin=(i)=>{ let v=prompt("الرقم السري الجديد لـ "+kidName(kids[i])); if(v===null) return; v=v.trim(); if(!v) return; kids[i].pin=v; save(); alert("✅ تم تغيير رقم "+kidName(kids[i])); };
+window.delKid=(i)=>{ if(!confirm("تحذف "+kidName(kids[i])+"؟")) return; kids.splice(i,1); if(current && !kids.find(k=>kidName(k)===current)){current=''; currentUnlocked='';} save(); };
+window.addKid=()=>{let v=document.getElementById('newKid').value.trim(); let p=document.getElementById('newKidPin').value.trim(); if(!v){alert("اكتب اسم الطفل");return;} if(!p){alert("حط رقم سري للطفل");return;} kids.push({name:v,pin:p}); if(!current) current=v; document.getElementById('newKid').value=''; document.getElementById('newKidPin').value=''; save();};
+window.selectKid=(name)=>{ current=name; let k=kids.find(x=>kidName(x)===name); let need=k? kidPin(k):''; if(!need){ currentUnlocked=name; render(); return; } if(currentUnlocked===name){ render(); return; } let p=prompt("🔐 يا "+name+" اكتب رقمك السري:"); if(p===need){ currentUnlocked=name; render(); } else if(p!==null){ alert("❌ الرقم غلط"); } };
+window.addTask=()=>{let n=document.getElementById('taskName').value.trim(); let p=parseInt(document.getElementById('taskPoints').value); if(!n||!p){alert("اكتب اسم المهمة والنقاط");return;} tasks.push({n,p}); document.getElementById('taskName').value=''; document.getElementById('taskPoints').value=''; save();};
+window.delTask=(i)=>{if(!confirm("تحذف هالمهمة؟"))return; tasks.splice(i,1); save();};
+window.editPoints=(i)=>{let np=prompt("كم النقاط الجديدة لمهمة: "+tasks[i].n, tasks[i].p); if(np===null) return; np=parseInt(np); if(!np) return; tasks[i].p=np; save();};
+window.resetWeek=()=>{if(!confirm("تصفر نقاط الأسبوع كامل لكل الأطفال؟"))return; data={}; save();};
+window.setDay=(d,el)=>{day=d; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render();};
+window.toggle=(i)=>{ if(!current) return; if(currentUnlocked!==current){ alert("🔐 اكتب رقمك السري أولا، اضغط على اسمك فوق"); return; } let k=key(current,day); if(!data[k]) data[k]=[]; let idx=data[k].indexOf(i); if(idx>-1) data[k].splice(idx,1); else data[k].push(i); save(); };
+
+function render(){
+document.getElementById('kids').innerHTML = kids.length? kids.map(k=>`<button class="kid-btn ${kidName(k)===current?'active':''}" onclick="selectKid('${kidName(k)}')">${kidName(k)} 🔐</button>`).join('') : '<span style="color:#888;font-size:13px">ما فيه أطفال بعد، الأب والأم يضيفونهم من فوق 🔐</span>';
+document.getElementById('kidName').innerText = current? '🌟 '+current : 'أضف طفل من لوحة الأب والأم';
+let unlocked = current && currentUnlocked===current;
+document.getElementById('kidLockMsg').innerText = current && !unlocked ? '🔒 اضغط على اسمك فوق واكتب رقمك السري عشان تشوف مهامك وتأشر عليها' : '';
+let done = (current && unlocked)? (data[key(current,day)]||[]) : [];
+let sum = done.reduce((s,i)=>s+(tasks[i]?tasks[i].p:0),0);
+let maxDay = tasks.reduce((s,t)=>s+t.p,0);
+document.getElementById('dayPoints').innerText = sum+' / '+maxDay+' نقطة اليوم';
+document.getElementById('bar').style.width = maxDay? (sum/maxDay*100)+'%' : '0%';
+let week=0; for(let d=0;d<7;d++){let arr=data[key(current,d)]||[]; week+=arr.reduce((s,i)=>s+(tasks[i]?tasks[i].p:0),0);}
+document.getElementById('weekTotal').innerText = current && unlocked? 'مجموع الأسبوع لـ '+current+': '+week+' نقطة' : '';
+if(!current){ document.getElementById('tasks').innerHTML=`<div class="empty"><span>👧👦</span><b>اختر طفل</b></div>`; }
+else if(!unlocked){ document.getElementById('tasks').innerHTML=`<div class="empty"><span>🔐</span><b>مقفول برقم سري</b><br>اضغط على اسمك فوق واكتب رقمك</div>`; }
+else if(!tasks.length){ document.getElementById('tasks').innerHTML=`<div class="empty"><span>📝</span><b>ما فيه مهام بعد</b><br>الأب والأم يضيفون المهام من لوحة 🔐 الأب والأم</div>`; }
+else { document.getElementById('tasks').innerHTML=tasks.map((t,i)=>`<div class="task ${done.includes(i)?'done':''}" onclick="toggle(${i})"><input type="checkbox" ${done.includes(i)?'checked':''}><b>${t.n}</b><span class="points">${t.p} نقاط</span></div>`).join(''); }
+document.getElementById('kidsPins').innerHTML = kids.length? kids.map((k,i)=>`<div class="task"><b>${kidName(k)}</b><span>رقمه: ${kidPin(k)||'بدون رقم'}</span><button class="btn-blue" style="padding:8px 10px;font-size:12px" onclick="changeKidPin(${i})">تغيير رقمه</button><button class="btn-red" style="padding:8px 10px;font-size:12px" onclick="delKid(${i})">حذف الطفل</button></div>`).join('') : '<div class="small">ما فيه أطفال بعد</div>';
+document.getElementById('manageTasks').innerHTML = tasks.length? tasks.map((t,i)=>`<div class="task"><b>${t.n}</b><span class="points">${t.p} نقاط</span><button class="btn-blue" style="padding:8px 10px;font-size:12px" onclick="editPoints(${i})">تعديل النقاط</button><button class="btn-red" style="padding:8px 10px;font-size:12px" onclick="delTask(${i})">حذف</button></div>`).join('') : '<div class="small">ما فيه مهام بعد</div>';
+}
 </script>
 </body>
 </html>
