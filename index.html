@@ -107,9 +107,19 @@ const db = firebase.database();
 const ref = db.ref('familyAppV9');
 let DEFAULT_TASKS=[{n:"ترتيب السرير + الغرفة",p:3},{n:"المذاكرة",p:4},{n:"المساعدة لإخوانك بتحفيظ آية أو قراءة كلمات",p:3},{n:"صلاة الفجر",p:3},{n:"صلاة الظهر",p:2},{n:"صلاة العصر",p:2},{n:"صلاة المغرب",p:2},{n:"صلاة العشاء",p:2},{n:"قراءة القرآن 10 دقائق",p:3},{n:"أذكار الصباح",p:1},{n:"أذكار المساء",p:1},{n:"قراءة كتاب 10 دقائق",p:2}];
 let DEFAULT_PINS={"خالد":"1111","ريما":"2222","رفيف":"3333","تميم":"4444","__parent":"9999"};
-let TASKS=[...DEFAULT_TASKS]; let PINS={...DEFAULT_PINS}; let kids=["خالد","ريما","رفيف","تميم"];
-let current="خالد", data={}, rewards=[], activity=[], bonusPoints={}, pending=[];
-let isParent=false, selectedLogin=null, loaded=false, pendingTaskIndex=null;
+let TASKS=[...DEFAULT_TASKS];
+let PINS={...DEFAULT_PINS};
+let kids=["خالد","ريما","رفيف","تميم"];
+let current="خالد";
+let data={};
+let rewards=[];
+let activity=[];
+let bonusPoints={};
+let pending=[];
+let isParent=false;
+let selectedLogin=null;
+let loaded=false;
+let pendingTaskIndex=null;
 let viewDay=0;
 const DAY_NAMES=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
 function todayKey(){ let d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
@@ -120,8 +130,35 @@ function weekLabel(){ let w=getWeekInfo(); let f=(d)=>d.toLocaleDateString('ar-S
 function isInThisWeek(dateStr){ let parts=dateStr.split('-'); let d=new Date(parts[0],parts[1]-1,parts[2]); d.setHours(0,0,0,0); let w=getWeekInfo(); return d>=w.sat && d<=w.fri; }
 function viewDate(){ let w=getWeekInfo(); let d=new Date(w.sat); d.setDate(w.sat.getDate()+viewDay); return d; }
 function viewKey(k){ return k+'_'+dateKeyFrom(viewDate()); }
-function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data,[STRIPPED] }
-ref.on('value',(snap)=>{ let v=snap.val(); if(!v){ saveAll(); loaded=true; document.getElementById('syncStatus').innerText='✅ متصل'; renderLogin(); return; } TASKS=v.tasks||[...DEFAULT_TASKS]; PINS=v.pins||{...DEFAULT_PINS}; kids=v.kids||["خالد","ريما","رفيف","تميم"]; data=v.data||{}; rewards=v.rewards||[]; activity=v.activity||[]; bonusPoints=v.bonusPoints||{}; pending=v.pending||[]; if(!kids.includes(current)) current=kids[0]; loaded=true; document.getElementById('syncStatus').innerText='✅ متصل مع كل الجوالات'; renderLogin(); if(document.getElementById('appScreen').style.display=='block') render(); });
+function saveAll(){
+let obj={};
+obj.tasks=TASKS;
+obj.pins=PINS;
+obj.kids=kids;
+obj.data=data;
+obj.rewards=rewards;
+obj.activity=activity;
+obj.bonusPoints=bonusPoints;
+obj.pending=pending;
+ref.set(obj);
+}
+ref.on('value',(snap)=>{
+let v=snap.val();
+if(!v){ saveAll(); loaded=true; document.getElementById('syncStatus').innerText='✅ متصل'; renderLogin(); return; }
+TASKS=v.tasks||[...DEFAULT_TASKS];
+PINS=v.pins||{...DEFAULT_PINS};
+kids=v.kids||["خالد","ريما","رفيف","تميم"];
+data=v.data||{};
+rewards=v.rewards||[];
+activity=v.activity||[];
+bonusPoints=v.bonusPoints||{};
+pending=v.pending||[];
+if(!kids.includes(current)) current=kids[0];
+loaded=true;
+document.getElementById('syncStatus').innerText='✅ متصل مع كل الجوالات';
+renderLogin();
+if(document.getElementById('appScreen').style.display=='block') render();
+});
 function key(k){return k+'_'+todayKey()}
 function dayPointsFor(k,dateKeyStr){ let arr=data[k+'_'+dateKeyStr]||[]; return arr.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0); }
 function dayPoints(k){ return dayPointsFor(k,todayKey()); }
@@ -147,7 +184,7 @@ function resetDay(){ if(!isParent){alert('الطفل ما يقدر يصفر، ب
 function addPoints(n){ let w=getWeekInfo().weekKey; let bk=current+'_'+w; if(!bonusPoints[bk]) bonusPoints[bk]=0; bonusPoints[bk]+=n; if(bonusPoints[bk]<0) bonusPoints[bk]=0; let txt=n>0 ? 'بابا / ماما أضاف '+n+' نقطة لـ '+current+' ⭐' : 'بابا / ماما خصم '+Math.abs(n)+' نقطة من '+current; activity.unshift({text:txt,weekKey:w,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); }
 function addCustomPoints(){ let v=parseInt(document.getElementById('customPts').value); if(isNaN(v)||v==0) return; document.getElementById('customPts').value=''; addPoints(v); }
 function resetPoints(){ if(!confirm('تصفر نقاط '+current+' لهذا الأسبوع؟')) return; for(let dkey in data){ let parts=dkey.split('_'); if(parts[0]===current){ let datePart=parts.slice(1).join('_'); if(isInThisWeek(datePart)) delete data[dkey]; } } let w=getWeekInfo().weekKey; bonusPoints[current+'_'+w]=0; pending=pending.filter(p=>!(p.kid==current && p.status=='pending')); activity.unshift({text:'بابا / ماما صفر نقاط '+current+' لهذا الأسبوع',weekKey:w,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); }
-function addTaskByParent(){let v=document.getElementById('newTaskInput').value.trim(); if(!v) return; TASKS.push({n:v,p:2}); document.getElementById('newTaskInput').value=''; activity.unshift({text:'بابا / ماما أضاف مهمة يومية جديدة: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); alert('تمت الإضافة ✅'); }
+function addTaskByParent(){ let v=document.getElementById('newTaskInput').value.trim(); if(!v) return; TASKS.push({n:v,p:2}); document.getElementById('newTaskInput').value=''; activity.unshift({text:'بابا / ماما أضاف مهمة يومية جديدة: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); alert('تمت الإضافة ✅'); }
 function deleteTaskByParent(i){ if(!confirm('تحذف هالمهمة؟')) return; let name=TASKS[i].n; TASKS.splice(i,1); for(let dkey in data){ data[dkey]=data[dkey].filter(x=>x!==i).map(x=>x>i?x-1:x); } pending=pending.filter(p=>p.taskIdx!==i); activity.unshift({text:'بابا / ماما حذف مهمة: '+name,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); }
 function giveReward(){ let v=document.getElementById('rewardInput').value.trim(); if(!v) return; rewards.push({to:current,from:'بابا / ماما',text:v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); activity.unshift({text:'🎁 بابا / ماما أعطى '+current+' مكافأة: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); document.getElementById('rewardInput').value=''; saveAll(); alert('تم! 🎁'); }
 function deleteReward(i){ if(!confirm('تحذف هالمكافأة؟')) return; let r=rewards[i]; rewards.splice(i,1); activity.unshift({text:'بابا / ماما حذف مكافأة كانت لـ '+r.to+': '+r.text,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})}); saveAll(); }
@@ -161,21 +198,23 @@ document.getElementById('pendingList').innerHTML = myPending.map(p=>`<div class=
 document.getElementById('totalBox').innerHTML='💰 <b>مجموع نقاطك هذا الأسبوع: '+totalPoints(current)+' ⭐</b><br><span style="font-size:12px;color:#666">نقاط '+DAY_NAMES[viewDay]+': '+dayPointsFor(current,dateKeyFrom(viewDate()))+' + باقي أيام الأسبوع</span>';
 document.getElementById('kidName').innerText='🌟 '+current+' • مكافآتي: '+countRewards(current)+' 🎁';
 document.getElementById('ptsKidName').innerText=current;
-let w=getWeekInfo().weekKey; document.getElementById('bonusVal').innerText=(bonusPoints[current+'_'+w]||0);
-let done=data[viewKey(current)]||[]; let dayTotal=TASKS.reduce((s,t)=>s+t.p,0); let sum=done.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0);
+let w=getWeekInfo().weekKey;
+document.getElementById('bonusVal').innerText=(bonusPoints[current+'_'+w]||0);
+let done=data[viewKey(current)]||[];
+let dayTotal=TASKS.reduce((s,t)=>s+t.p,0);
+let sum=done.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0);
 document.getElementById('dayPoints').innerText=sum+' / '+dayTotal+' نقطة '+DAY_NAMES[viewDay];
 document.getElementById('bar').style.width=(dayTotal?sum/dayTotal*100:0)+'%';
 document.getElementById('weekTotal').innerText='مجموع الأسبوع: '+totalPoints(current)+' نقطة | نقاط '+DAY_NAMES[viewDay]+': '+sum;
 let myReward = rewards.filter(r=>r.to==current && r.weekKey==getWeekInfo().weekKey).slice(-1)[0];
 document.getElementById('rewardTitle').innerText = myReward ? '🎉 عندك مكافأة!' : '🎁 مكافأتك';
 document.getElementById('rewardText').innerText = myReward ? myReward.text : 'اجمع نقاطك طول الأسبوع، وبابا / ماما يعطونك مكافأة هنا';
-document.getElementById('tasks').innerText = myReward ? '🎉 عندك مكافأة!' : '🎁 مكافأتك';
-document.getElementById('rewardText').innerText = myReward ? myReward.text : 'اجمع نقاطك طول الأسبوع، وبابا / ماما يعطونك مكافأة هنا';
 document.getElementById('tasks').innerHTML=TASKS.map((t,i)=>{ let isDone=done.includes(i); let pend=findPending(current,i,dateKeyFrom(viewDate())); let cls=isDone?'done':pend?'pending':''; let btns=''; if(isParent){ btns=`<button class="smallBtn" onclick="event.stopPropagation();toggleDirect(${i})">${isDone?'الغاء ✓':'تم'}</button>`; } else if(isDone){ btns=`<span style="font-size:13px;color:#16A34A;font-weight:bold">✅ مقبولة +${t.p}</span>`; } else if(pend){ btns=`<span style="font-size:13px;color:#B45309;font-weight:bold">⏳ بانتظار الموافقة</span>`; } else { btns=`<button class="smallBtn" style="background:#22C55E;color:#fff" onclick="event.stopPropagation();sendDone(${i},false)">خلصتها ✅</button><button class="smallBtn" style="background:#F97316;color:#fff" onclick="event.stopPropagation();sendDone(${i},true)">خلصتها + صورة 📷</button>`; } return `<div class="task ${cls}"><b>${t.n}</b><span class="points">${t.p} نقاط</span>${btns}${isParent?`<button class="delBtn" onclick="event.stopPropagation();deleteTaskByParent(${i})">حذف ✕</button>`:''}</div>`; }).join('');
 document.getElementById('rewardsList').innerHTML = (rewards.length==0 && activity.length==0) ? '<div style="color:#888;font-size:13px;margin-top:8px">لا توجد مكافآت بعد.</div>' : activity.filter(a=>!a.weekKey || a.weekKey==getWeekInfo().weekKey).slice(0,10).map(a=>`<div class="rewardItem"><div><b>${a.text}</b><div style="font-size:11px;color:#888">${a.time}</div></div></div>`).join('') + rewards.filter(r=>r.weekKey==getWeekInfo().weekKey).slice().reverse().map((r)=>{let real=rewards.indexOf(r); return `<div class="rewardItem"><div><b>🎁 بابا / ماما أعطى ${r.to}</b><br>${r.text}<div style="font-size:11px;color:#888">${r.time}</div></div>${isParent?`<button onclick="deleteReward(${real})">حذف</button>`:''}</div>`).join('');
 let sorted=[...kids].sort((a,b)=>totalPoints(b)-totalPoints(a));
 document.getElementById('leaderboard').innerHTML = sorted.map((k,idx)=>`<div class="leader"><span>${idx==0?'🥇':idx==1?'🥈':idx==2?'🥉':'⭐'} ${k} ${k==current?' (انت)':''}</span><span><b>${totalPoints(k)} نقطة</b> • ${countRewards(k)} مكافأة 🎁</span></div>`).join('');
-}renderLogin();
+}
+renderLogin();
 </script>
 </body>
 </html>
