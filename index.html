@@ -3,101 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Myfamily V2 - شات العائلة</title>
+<title>عائلتي - مهام يومية - تتصفر كل أسبوع</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#FFF7ED;padding:14px;padding-bottom:90px}
-h1{text-align:center;font-size:24px;margin:6px 0 2px}
-.sub{text-align:center;color:#666;font-size:13px;margin-bottom:12px}
-.top{display:flex;gap:8px;margin-bottom:12px}
-.top button{flex:1;padding:12px;border-radius:14px;border:2px solid #eee;background:#fff;font-weight:bold;cursor:pointer}
-.top button.active{background:#111;color:#fff}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.tab{flex:1;min-width:78px;border:2px solid #eee;background:#fff;border-radius:16px;padding:10px 4px;text-align:center;cursor:pointer}
-.tab.active{border-color:#F97316;background:#FFF1E6}
-.tab b{display:block;font-size:15px}
-.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-top:12px}
-.score{display:flex;justify-content:space-between;align-items:center}
-.score b{font-size:32px;color:#F97316}
-.bar{height:10px;background:#FDEAD7;border-radius:99px;overflow:hidden;margin:8px 0}
-.fill{height:100%;background:#F97316}
-.task{display:flex;align-items:center;gap:8px;background:#FFFBF5;border:1px solid #FDEAD7;padding:12px;border-radius:14px;margin-top:10px}
-.task button{background:#22C55E;color:#fff;border:0;padding:8px 12px;border-radius:99px;font-weight:bold}
-.pts{display:flex;gap:4px;align-items:center}
-.pts button{background:#eee;border:0;width:28px;height:28px;border-radius:99px;font-weight:bold}
-.chatmsg{background:#F1F5F9;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px}
-.chatmsg.parent{background:#DCFCE7}
-.chatmsg b{color:#F97316}
-.send{display:flex;gap:8px;margin-top:12px}
-.send input{flex:1;padding:12px;border-radius:12px;border:1px solid #ddd}
-.send button{background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px}
-.reward{background:#FEF3C7;border:1px dashed #F59E0B;padding:12px;border-radius:14px;margin-top:10px;text-align:center;font-weight:bold}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#FFF7ED;padding:15px;color:#333}
+.header{background:linear-gradient(135deg,#FF8A00,#FFB347);color:white;padding:20px;border-radius:20px;text-align:center}
+.header h1{margin:0;font-size:26px}
+.header p{margin:5px 0 0;opacity:.9}
+.card{background:white;border-radius:18px;padding:15px;margin-top:15px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.child{display:flex;gap:8px;margin-top:10px}
+.child input{flex:1;padding:12px;border:2px solid #FFE0B2;border-radius:12px;font-size:16px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
+.btn-add{background:#FF8A00;color:white}
+.task{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:2px solid #FFEEDD;border-radius:14px;padding:12px;margin-top:10px;flex-wrap:wrap}
+.task.done{opacity:.6;background:#E8F5E9;border-color:#A5D6A7}
+.task.pending{background:#FFFBEB;border-color:#F59E0B}
+.task b{flex:1;font-size:15px;min-width:120px}
+.points{background:#FFF3E0;color:#E65100;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.progress{height:12px;background:#FFE0B2;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar{height:100%;background:#4CAF50;width:0%;transition:.3s}
+.small{font-size:13px;color:#777;margin-top:8px;text-align:center}
+.reset{background:#FFE0B2;width:100%;margin-top:12px}
+.loginBtn{display:flex;align-items:center;gap:10px;width:100%;padding:14px;border-radius:16px;border:2px solid #FFE0B2;background:white;margin-top:10px;font-size:17px;font-weight:bold;cursor:pointer}
+.loginBtn b{flex:1;text-align:right}
+.pinInput{width:100%;padding:14px;border-radius:12px;border:2px solid #FFE0B2;font-size:16px;text-align:center}
+.leader{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:2px solid #FFEEDD;margin-top:8px;font-size:14px}
+.rewardItem{background:#FFFBEB;border:2px solid #FDE68A;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rewardItem button{background:#FEE2E2;color:#DC2626;padding:6px 10px}
+.delBtn{background:#FEE2E2!important;color:#DC2626!important;padding:6px 10px!important;font-size:12px}
+.pinBox2{background:#FFF7ED;border:2px dashed #FFB347;padding:12px;border-radius:14px;margin-top:12px}
+.ptsBtn{flex:1;padding:10px 4px;font-size:14px}
+.ptsBtn.add{background:#DCFCE7;color:#166534}
+.ptsBtn.sub{background:#FEE2E2;color:#991B1B}
+.ptsBtn.resetP{background:#111;color:#fff}
+.pendingCard{background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:12px;margin-top:10px}
+.pendingCard img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+.approveBtn{background:#22C55E;color:#fff;padding:10px 14px}
+.rejectBtn{background:#EF4444;color:#fff;padding:10px 14px}
+.smallBtn{padding:7px 10px;font-size:13px}
+.todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
+.totalBox{background:#FFF7ED;border:2px solid #FFB347;padding:12px;border-radius:14px;text-align:center;margin-top:12px}
+.weekBox{background:#E0E7FF;border:2px solid #A5B4FC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 </style>
 </head>
 <body>
-<h1>⭐ Myfamily V2 ⭐</h1>
-<div class="sub">مهام + نقاط + شات العائلة من داخل التطبيق</div>
-<div class="top">
-<button id="btnChild" class="active" onclick="setMode('child')">انا طفل 🧒</button>
-<button id="btnParent" onclick="setMode('parent')">انا بابا / ماما 👨‍👩‍👧</button>
+
+<div id="loginScreen">
+<div class="header"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية - النقاط تتجمع طول الأسبوع وتتصفر كل سبت</p></div>
+<div class="card"><b>👧👦 من انت؟</b><div id="loginBtns"></div>
+<div id="pinBox" style="display:none;margin-top:14px"><div id="pinTitle" style="font-weight:bold;margin-bottom:8px"></div><input id="pinInput" class="pinInput" type="password" inputmode="numeric" placeholder="اكتب الرمز هنا"><button class="btn-add" style="width:100%;margin-top:10px" onclick="tryLogin()">دخول ➤</button><div id="pinError" style="color:red;font-size:13px;text-align:center;margin-top:8px"></div></div>
+<div id="syncStatus" style="font-size:12px;color:#888;text-align:center;margin-top:10px">⏳ جاري الاتصال...</div></div>
 </div>
-<div class="tabs" id="tabs"></div>
-<div class="card">
-<div class="score"><div><div id="childName" style="font-weight:800;font-size:18px"></div><div style="font-size:12px;color:#888" id="childAge"></div></div><div style="text-align:left"><b id="points">0</b><div style="font-size:12px">⭐ نقطة</div></div></div>
-<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
-<div style="font-size:12px;color:#666" id="toReward"></div>
-<div id="tasks"></div>
-<div style="display:flex;gap:8px;margin-top:12px"><input id="newTask" placeholder="أضف مهمة جديدة..." style="flex:1;padding:12px;border-radius:12px;border:1px solid #ddd"><button onclick="addTask()" style="background:#111;color:#fff;border:0;padding:12px 16px;border-radius:12px">+ أضف</button></div>
-<div class="reward" id="rewardBox">🎁 عند 100 نقطة: اختر جائزتك!</div>
-</div>
-<div class="card">
-<h3 style="margin:0">💬 شات العائلة</h3>
-<div id="chat"></div>
-<div class="send"><input id="msgInput" placeholder="اكتب رسالة لبابا وماما..."><button onclick="sendMsg()">ارسال ➤</button></div>
-</div>
-<script>
-let kids=[
-{name:"خالد",age:"13 سنة",emoji:"👦",tasks:["صلاة الفجر في وقتها","الواجب المدرسي","ترتيب الغرفة","قراءة 10 دقايق","مساعدة أمي"],points:0,done:[],taskPts:[10,10,10,10,10]},
-{name:"ريما",age:"11 سنة",emoji:"👧",tasks:["صلاة في وقتها","الواجب المدرسي","ترتيب الغرفة","غسل الأسنان","قراءة قصة"],points:0,done:[],taskPts:[10,10,10,10,10]},
-{name:"رفيف",age:"9 سنوات",emoji:"👧",tasks:["صلاة في وقتها","الواجب","ترتيب ألعابي","غسل الأسنان","مساعدة أخوي تميم"],points:0,done:[],taskPts:[10,10,10,10,10]},
-{name:"تميم",age:"5 سنوات",emoji:"🧒",tasks:["غسل أسناني","ترتيب ألعابي","أكل خضاري","سماع كلام ماما وبابا","النوم بدري","صلاة الظهر"],points:0,done:[],taskPts:[10,10,10,10,10,10]},
-];
-let cur=0, mode='child';
-let messages=JSON.parse(localStorage.getItem('familyChatV2')||'[]');
-let saved=localStorage.getItem('kidsAppV2');
-if(saved) kids=JSON.parse(saved);
-function save(){localStorage.setItem('kidsAppV2',JSON.stringify(kids)); localStorage.setItem('familyChatV2',JSON.stringify(messages));}
-function setMode(m){mode=m; document.getElementById('btnChild').className=m=='child'?'active':''; document.getElementById('btnParent').className=m=='parent'?'active':''; render();}
-function renderTabs(){document.getElementById('tabs').innerHTML=kids.map((k,i)=>`<div class="tab ${i==cur?'active':''}" onclick="select(${i})"><span>${k.emoji}</span><b>${k.name}</b><small>${k.points} ⭐</small></div>`).join('');}
-function select(i){cur=i;render();}
-function render(){
-renderTabs();
-let k=kids[cur];
-document.getElementById('childName').innerText=mode=='parent'?'رسائل '+k.name+' - للرد عليه':k.name;
-document.getElementById('childAge').innerText=k.age;
-document.getElementById('points').innerText=k.points;
-document.getElementById('fill').style.width=Math.min(k.points,100)+'%';
-document.getElementById('toReward').innerText=k.points>=100?'🎉 وصلت للجائزة! اختر هديتك':'باقي '+(100-k.points)+' نقطة للجائزة';
-document.getElementById('tasks').innerHTML=k.tasks.map((t,i)=>{
-let d=k.done.includes(i);
-return `<div class="task"><span>${d?'✅':'⭐'}</span><span style="flex:1">${t}</span><div class="pts"><button onclick="changePts(${i},-5)">-</button><b>${k.taskPts[i]}</b><button onclick="changePts(${i},5)">+</button></div><button onclick="toggle(${i})">${d?'تم ✓':'سويتها!'}</button></div>`
-}).join('');
-document.getElementById('chat').innerHTML = messages.length==0 ? '<div style="color:#888;font-size:13px;margin-top:8px">لا توجد رسائل بعد.</div>' : messages.map(m=>`<div class="chatmsg ${m.from=='parent'?'parent':''}"><b>${m.from=='parent'?'بابا / ماما 👨‍👩‍👧':m.child+' 🧒'}:</b> ${m.text}<div style="font-size:11px;color:#888">${m.time}</div></div>`).join('');
-}
-function changePts(i,delta){kids[cur].taskPts[i]=Math.max(0,kids[cur].taskPts[i]+delta); save(); render();}
-function toggle(i){
-let k=kids[cur];
-if(k.done.includes(i)){k.done=k.done.filter(x=>x!==i);k.points-=k.taskPts[i];} else {k.done.push(i);k.points+=k.taskPts[i]; messages.push({child:k.name,from:'child',text:'سويت مهمة: '+k.tasks[i]+' +'+k.taskPts[i]+' نقطة 🎉',time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}); if(k.points>=100) alert('🎉 ممتاز يا '+k.name+'! وصلت 100 نقطة!');}
-save();render();
-}
-function addTask(){let v=document.getElementById('newTask').value.trim(); if(!v) return; kids[cur].tasks.push(v); kids[cur].taskPts.push(10); document.getElementById('newTask').value=''; save(); render();}
-function sendMsg(){
-let v=document.getElementById('msgInput').value.trim(); if(!v) return;
-if(mode=='parent'){ messages.push({child:kids[cur].name,from:'parent',text:v,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}); }
-else { messages.push({child:kids[cur].name,from:'child',text:v,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}); }
-document.getElementById('msgInput').value=''; save(); render();
-}
-render();
-</script>
-</body>
-</html>
+
+<div id="appScreen" style="display:none">
+<div class="
