@@ -136,7 +136,7 @@ function weekLabel(){ let w=getWeekInfo(); let f=(d)=>d.toLocaleDateString('ar-S
 function isInThisWeek(dateStr){ let parts=dateStr.split('-'); let d=new Date(parts[0],parts[1]-1,parts[2]); d.setHours(0,0,0,0); let w=getWeekInfo(); return d>=w.sat && d<=w.fri; }
 function viewDate(){ let w=getWeekInfo(); let d=new Date(w.sat); d.setDate(w.sat.getDate()+viewDay); return d; }
 function viewKey(k){ return k+'_'+dateKeyFrom(viewDate()); }
-function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data,[STRIPPED] }
+function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data,rewards:rewards,activity:activity,bonusPoints:bonusPoints,pending:pending}); }
 ref.on('value',(snap)=>{ let v=snap.val(); if(!v){ saveAll(); loaded=true; document.getElementById('syncStatus').innerText='✅ متصل'; renderLogin(); return; } TASKS=v.tasks||[...DEFAULT_TASKS]; PINS=v.pins||{...DEFAULT_PINS}; kids=v.kids||["خالد","ريما","رفيف","تميم"]; data=v.data||{}; rewards=v.rewards||[]; activity=v.activity||[]; bonusPoints=v.bonusPoints||{}; pending=v.pending||[]; if(!kids.includes(current)) current=kids[0]; loaded=true; document.getElementById('syncStatus').innerText='✅ متصل مع كل الجوالات'; renderLogin(); if(document.getElementById('appScreen').style.display=='block') render(); });
 function key(k){return k+'_'+todayKey()}
 function dayPointsFor(k,dateKeyStr){ let arr=data[k+'_'+dateKeyStr]||[]; return arr.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0); }
