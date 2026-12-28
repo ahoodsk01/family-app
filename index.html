@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيق العائلة</title>
+<style>
+body{font-family:system-ui;background:#f0f2ff;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;max-width:480px;margin:auto;box-shadow:0 4px 20px #0001}
+h1{text-align:center;color:#6a5cff;margin:5px}
+#status{text-align:center;font-size:13px;margin:8px}
+.kid{display:flex;justify-content:space-between;align-items:center;background:#f8f7ff;border-radius:12px;padding:10px;margin:8px 0}
+.kid b{font-size:18px}
+button{border:0;border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
+.plus{background:#6a5cff;color:#fff}
+.minus{background:#eee}
+.loginBtn{width:100%;padding:14px;margin:6px 0;background:#fff;border:2px solid #eee;font-size:18px;border-radius:12px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🌟 تطبيق العائلة</h1>
+<div id="status">جاري الاتصال...</div>
+<div id="login">
+<button class="loginBtn" onclick="login('dad')">👨 أب</button>
+<button class="loginBtn" onclick="login('mom')">👩 أم</button>
+<button class="loginBtn" onclick="login('kid')">👧 طفل</button>
+</div>
+<div id="app" style="display:none">
+<div style="display:flex;justify-content:space-between"><b id="who"></b><button onclick="logout()">خروج</button></div>
+<div id="kids"></div>
+<div id="addBox" style="display:none">
+<input id="name" placeholder="اسم الطفل الجديد">
+<button class="plus" style="width:100%" onclick="addKid()">+ إضافة طفل</button>
+</div>
+</div>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getDatabase,ref,onValue,set} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+const cfg={apiKey:"AIzaSyBfF1G2tR5w7aZJZ0K8x0vFzX9Q2mN8pLkQ",authDomain:"family-app-b182b.firebaseapp.com",databaseURL:"https://family-app-b182b-default-rtdb.firebaseio.com",projectId:"family-app-b182b",storageBucket:"family-app-b182b.appspot.com",messagingSenderId:"123456789",appId:"1:123456789:web:abc123"};
+// ملاحظة: اذا ما اشتغل، تأكد ان الـ apiKey والـ appId نفس اللي في Firebase > Project Settings
+let data={kids:{}};
+let role="";
+const app=initializeApp(cfg);
+const db=getDatabase(app);
+onValue(ref(db,"familyAppV9"),(s)=>{
+document.getElementById("status").textContent="✅ متصل";
+const v=s.val();
+if(v){data=v;} else {data={kids:{عبدالله:10,نورة:10}};save();}
+render();
+},(e)=>{document.getElementById("status").textContent="❌ خطأ: "+e.message;});
+function save(){set(ref(db,"familyAppV9"),data);}
+window.login=(r)=>{role=r;document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";document.getElementById("who").textContent=r==="dad"?"أب":r==="mom"?"أم":"طفل";document.getElementById("addBox").style.display=(r!=="kid")?"block":"none";render();};
+window.logout=()=>{location.reload();};
+window.addKid=()=>{let n=document.getElementById("name").value.trim();if(!n)return;data.kids[n]=0;save();document.getElementById("name").value="";};
+window.ch=(n,d)=>{if(role==="kid")return;data.kids[n]=(data.kids[n]||0)+d;save();};
+function render(){
+let h="";
+for(let n in (data.kids||{})){
+h+=`<div class="kid"><b>${n} ⭐ ${data.kids[n]}</b><span>${role!=="kid"?`<button class="minus" onclick="ch('${n}',-1)">-</button> <button class="plus" onclick="ch('${n}',1)">+1</button>`:""}</span></div>`;
+}
+document.getElementById("kids").innerHTML=h||"لا يوجد أطفال";
+}
+</script>
+</body>
+</html>
