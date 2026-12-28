@@ -97,11 +97,29 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 const BASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co/rest/v1/family_data";
 const API_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
 const HEADERS = {apikey:API_KEY, Authorization:"Bearer "+API_KEY, "Content-Type":"application/json", Prefer:"return=minimal"};
-let S = null; let ROW_ID = null;
+let S = null;
+let ROW_ID = null;
 let DEFAULT_TASKS=[{n:"ترتيب السرير + الغرفة",p:3},{n:"المذاكرة",p:4},{n:"المساعدة لإخوانك بتحفيظ آية أو قراءة كلمات",p:3},{n:"صلاة الفجر",p:3},{n:"صلاة الظهر",p:2},{n:"صلاة العصر",p:2},{n:"صلاة المغرب",p:2},{n:"صلاة العشاء",p:2},{n:"قراءة القرآن 10 دقائق",p:3},{n:"أذكار الصباح",p:1},{n:"أذكار المساء",p:1},{n:"قراءة كتاب 10 دقائق",p:2}];
 let DEFAULT_PINS={"خالد":"1111","ريما":"2222","رفيف":"3333","تميم":"4444","__parent":"9999"};
-let current="خالد", isParent=false, selectedLogin=null, loaded=false, pendingTaskIndex=null, viewDay=0;
+let current="خالد";
+let isParent=false;
+let selectedLogin=null;
+let loaded=false;
+let pendingTaskIndex=null;
+let viewDay=0;
 const DAY_NAMES=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+function makeEmpty(){
+let o={};
+o.tasks=DEFAULT_TASKS;
+o.pins=DEFAULT_PINS;
+o.kids=["خالد","ريما","رفيف","تميم"];
+o.data={};
+o.rewards=[];
+o.activity=[];
+o.bonusPoints={};
+o.pending=[];
+return o;
+}
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function dateKeyFrom(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function todayLabel(){return new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
@@ -113,7 +131,8 @@ function viewKey(k){return k+'_'+dateKeyFrom(viewDate());}
 async function saveAll(){
 if(ROW_ID===null) return;
 try{
-let bodyText = '{"data":' + JSON.stringify(S) + '}';
+let inner = JSON.stringify(S);
+let bodyText = '{"data":' + inner + '}';
 let url = BASE_URL + "?id=eq." + ROW_ID;
 await fetch(url,{method:"PATCH",headers:HEADERS,body:bodyText});
 }catch(e){}
@@ -123,16 +142,17 @@ try{
 const r=await fetch(BASE_URL+"?select=*",{headers:{apikey:API_KEY,Authorization:"Bearer "+API_KEY}});
 const j=await r.json();
 if(!j || !j[0]){
-S={tasks:DEFAULT_TASKS,pins:DEFAULT_PINS,kids:["خالد","ريما","رفيف","تميم"],data:{},[STRIPPED]
-let bodyText2 = '{"data":' + JSON.stringify(S) + '}';
-let rr=await fetch(BASE_URL,{method:"POST",headers:HEADERS,body:bodyText2});
+S=makeEmpty();
+let inner2 = JSON.stringify(S);
+let bodyText2 = '{"data":' + inner2 + '}';
+await fetch(BASE_URL,{method:"POST",headers:HEADERS,body:bodyText2});
 let jj=await fetch(BASE_URL+"?select=*",{headers:{apikey:API_KEY,Authorization:"Bearer "+API_KEY}});
 let j2=await jj.json();
 if(j2 && j2[0]) ROW_ID=j2[0].id;
 } else {
 ROW_ID=j[0].id;
 if(!j[0].data || !j[0].data.kids){
-S={tasks:DEFAULT_TASKS,pins:DEFAULT_PINS,kids:["خالد","ريما","رفيف","تميم"],data:{},[STRIPPED]
+S=makeEmpty();
 await saveAll();
 } else S=j[0].data;
 }
@@ -156,7 +176,7 @@ function renderKids(){document.getElementById('kids').innerHTML=S.kids.map(k=>`<
 function addKid(){let v=document.getElementById('newKid').value.trim();if(!v) return;S.kids.push(v);S.pins[v]="0000";current=v;document.getElementById('newKid').value='';S.activity.unshift({text:'بابا / ماما أضاف طفل جديد: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
 function findPending(kid,ti,ds){return S.pending.find(p=>p.kid==kid && p.date==ds && p.taskIdx==ti && p.status=='pending');}
 function setViewDay(d){viewDay=d;render();}
-function sendDone(i,withPhoto){if(dateKeyFrom(viewDate())!==todayKey()){alert('تقدر ترسل مهام اليوم فقط');return;}if(isParent){toggleDirect(i);return;}if(findPending(current,i,todayKey())){alert('انت ارسلت هالمهمة قبل، انتظر موافقة بابا / ماما ⏳');return;}if((S.data[key(current)]||[]).includes(i)){alert('هالمهمة مقبولة من قبل ✅');return;}if(withPhoto){pendingTaskIndex=i;document.getElementById('photoInput').click();return;}S.pending.push({id:Date.now()+''+Math.random(),kid:current,date:todayKey(),taskIdx:i,taskName:S.tasks[i].n,pts:S.tasks[i].p,type:'text',photo:'',time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'}),status:'pending'});S.activity.unshift({text:current+' ارسل: خلصت مهمة '+S.tasks[i].n+' اليوم',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();render();alert('تم ارسالها ✅');}
+function sendDone(i,withPhoto){if(dateKeyFrom(viewDate())!==todayKey()){alert('تقدر ترسل مهام اليوم فقط');return;}if(isParent){toggleDirect(i);return;}if(findPending(current,i,todayKey())){alert('انت ارسلت هالمهمة قبل، انتظر موافقة بابا / ماما ⏳');return;}if((S.data[key(current)]||[]).includes(i)){alert('هالمهمة مقبولة من قبل ✅');return;}if(withPhoto){pendingTaskIndex=i;document.getElementById('photoInput').click();return;}let newP={};newP.id=Date.now()+''+Math.random();newP.kid=current;newP.date=todayKey();newP.taskIdx=i;newP.taskName=S.tasks[i].n;newP.pts=S.tasks[i].p;newP.type='text';newP.photo='';newP.time=new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'});newP.status='pending';S.pending.push(newP);S.activity.unshift({text:current+' ارسل: خلصت مهمة '+S.tasks[i].n+' اليوم',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();render();alert('تم ارسالها ✅');}
 function onPhotoSelected(e){
 let file=e.target.files[0];
 if(!file || pendingTaskIndex===null) return;
@@ -171,7 +191,8 @@ if(h>w && h>max){w=w*max/h; h=max;}
 canvas.width=w; canvas.height=h;
 canvas.getContext('2d').drawImage(img,0,0,w,h);
 let smallPhoto=canvas.toDataURL('image/jpeg',0.7);
-S.pending.push({id:Date.now()+''+Math.random(),kid:current,date:todayKey(),taskIdx:pendingTaskIndex,taskName:S.tasks[pendingTaskIndex].n,pts:S.tasks[pendingTaskIndex].p,type:'photo',photo:smallPhoto,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'}),status:'pending'});
+let newP2={};newP2.id=Date.now()+''+Math.random();newP2.kid=current;newP2.date=todayKey();newP2.taskIdx=pendingTaskIndex;newP2.taskName=S.tasks[pendingTaskIndex].n;newP2.pts=S.tasks[pendingTaskIndex].p;newP2.type='photo';newP2.photo=smallPhoto;newP2.time=new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'});newP2.status='pending';
+S.pending.push(newP2);
 S.activity.unshift({text:current+' ارسل: خلصت مهمة '+S.tasks[pendingTaskIndex].n+' اليوم مع صورة 📷',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});
 pendingTaskIndex=null;document.getElementById('photoInput').value='';saveAll();render();alert('تم ارسالها مع الصورة ✅');
 };
