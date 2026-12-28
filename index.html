@@ -23,7 +23,6 @@ body{margin:0;background:#FFF7ED;padding:15px;color:#333}
 button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
 .task{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:2px solid #FFEEDD;border-radius:14px;padding:12px;margin-top:10px;flex-wrap:wrap}
 .task.done{opacity:.6;background:#E8F5E9;border-color:#A5D6A7}
-.task.pending{background:#FFFBEB;border-color:#F59E0B}
 .task b{flex:1;font-size:15px;min-width:120px}
 .points{background:#FFF3E0;color:#E65100;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
 .progress{height:12px;background:#FFE0B2;border-radius:20px;overflow:hidden;margin-top:10px}
@@ -34,47 +33,7 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 .leader img{width:36px;height:36px;border-radius:50%;object-fit:cover}
 .rewardItem{background:#FFFBEB;border:2px solid #FDE68A;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .delBtn{background:#FEE2E2!important;color:#DC2626!important;padding:6px 10px!important;font-size:12px}
-.pinBox2{background:#FFF7ED;border:2px dashed #FFB347;padding:12px;border-radius:14px;margin-top:12px}
-.ptsBtn{flex:1;padding:10px 4px;font-size:14px}
-.ptsBtn.add{background:#DCFCE7;color:#166534}
-.ptsBtn.sub{background:#FEE2E2;color:#991B1B}
-.ptsBtn.resetP{background:#111;color:#fff}
-.pendingCard{background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:12px;margin-top:10px}
-.pendingCard img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
-.approveBtn{background:#22C55E;color:#fff;padding:10px 14px}
-.rejectBtn{background:#EF4444;color:#fff;padding:10px 14px}
 .smallBtn{padding:7px 10px;font-size:13px}
-.todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12<div id="loginScreen" class="loginWrap">
-<div class="loginHeader"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية • نقاط تتجمع أسبوع كامل • مكافآت حلوة</p><p style="font-size:13px;margin-top:10px">📅 من السبت للجمعة - تتصفر كل سبت</p></div>
-<div class="loginCard"><b style="font-size:18px">👧👦 من انت؟ اختر اسمك</b><div id="loginBtns"></div>
-<div id="pinBox" style="display:none;margin-top:16px"><div id="pinTitle" style="font-weight:bold;margin-bottom:8px;text-align:center"></div><input id="pinInput" class="pinInput" type="password" inputmode="numeric" placeholder="••••"><button class="btn-add" style="width:100%;margin-top:10px;font-size:17px" onclick="tryLogin()">دخول ➤</button><div id="pinError" style="color:red;font-size:13px;text-align:center;margin-top:8px"></div></div>
-<div id="syncStatus" style="font-size:12px;color:#888;text-align:center;margin-top:12px">⏳ جاري الاتصال...</div>
-<div style="text-align:center;color:#999;font-size:12px;margin-top:8px">خالد 1111 • ريما 2222 • رفيف 3333 • تميم 4444 • بابا / ماما 9999</div>
-</div>
-</div>
-<div id="appScreen" style="display:none">
-<div class="header"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية - النقاط تنجمع أسبوع كامل</p></div>
-<div style="text-align:center;margin-top:10px"><button onclick="logout()" style="background:none;color:#888;text-decoration:underline">خروج / تغيير المستخدم</button><div id="welcome" style="font-weight:bold;margin-top:4px"></div><br><button onclick="enableNotif()" style="background:#111;color:#fff;font-size:13px;margin-top:6px">🔔 تفعيل تنبيه الطلبات</button> <button onclick="load()" style="background:#22C55E;color:#fff;font-size:13px;margin-top:6px">🔄 تحديث الآن</button></div>
-<div id="notifBar" class="notifBar" onclick="document.getElement<script>
-const BASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co/rest/v1/family_data";
-const API_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
-const HEADERS = {apikey:API_KEY, Authorization:"Bearer "+API_KEY, "Content-Type":"application/json", Prefer:"return=minimal"};
-let S = null;
-let ROW_ID = null;
-let DEFAULT_TASKS=[{n:"ترتيب السرير + الغرفة",p:3},{n:"المذاكرة",p:4},{n:"المساعدة لإخوانك بتحفيظ آية أو قراءة كلمات",p:3},{n:"صلاة الفجر",p:3},{n:"صلاة الظهر",p:2},{n:"صلاة العصر",p:2},{n:"صلاة المغرب",p:2},{n:"صلاة العشاء",p:2},{n:"قراءة القرآن 10 دقائق",p:3},{n:"أذكار الصباح",p:1},{n:"أذكار المساء",p:1},{n:"قراءة كتاب 10 دقائق",p:2}];
-let DEFAULT_PINS={"خالد":"1111","ريما":"2222","رفيف":"3333","تميم":"4444","__parent":"9999"};
-let current="خالد";
-let isParent=false;
-let selectedLogin=null;
-let loaded=false;
-let pendingTaskIndex=null;
-let viewDay=0;
-let lastPendingCount=0;
-let avatarFor=null;
-let notifOn=false;
-const DAY_NAMES=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-function makeEmpty(){let o={};o.tasks=DEFAULT_TASKS;o.pins=DEFAULT_PINS;o.kids=["خالد","ريما","رفيف","تميم"];o.data={};o.rewards=[];o.activity=[];o.bonusPoints={};o.pending=[];o.avatars={};return o;}
-function ensureAvatars(){ if(!S.avatars) S.avatars={}; }
-function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function dateKeyFrom(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function todayLabel(){return new Date().toLocaleDateString('
+.todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
+.totalBox{background:#FFF7ED;border:2px solid #FFB347;padding:12px;border-radius:14px;text-align:center;margin-top:12px}
+.weekBox{background:#E0E7FF;border:2px solid #A5B4FC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
