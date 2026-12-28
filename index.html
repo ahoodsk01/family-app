@@ -291,6 +291,16 @@ img.src=reader.result;
 reader.readAsDataURL(file);
 }
 function removeAvatar(k){ if(!confirm('تحذف صورة '+k+' ؟')) return; ensureAvatars(); delete S.avatars[k]; saveAll(); render(); }
+function deleteKid(k){
+if(!confirm('تحذفين '+k+' نهائياً مع نقاطه؟')) return;
+S.kids=S.kids.filter(x=>x!==k);
+delete S.pins[k];
+if(S.avatars) delete S.avatars[k];
+for(let dkey in S.data){ if(dkey.startsWith(k+'_')) delete S.data[dkey]; }
+S.pending=S.pending.filter(p=>p.kid!==k);
+if(current===k) current=S.kids[0]||"خالد";
+saveAll(); render(); renderLogin();
+}
 function renderChat(){
 let el=document.getElementById('chatList'); if(!el) return;
 if(!S.chats) S.chats=[];
@@ -313,7 +323,7 @@ document.getElementById('weekTabs').innerHTML=DAY_NAMES.map((n,i)=>`<div class="
 let myPending=S.pending.filter(p=>p.status=='pending' && p.date==todayKey() && (isParent || p.kid==current));
 document.getElementById('pendingCard').style.display=myPending.length>0?'block':'none';
 document.getElementById('pendingList').innerHTML=myPending.map(p=>`<div class="pendingCard"><b>${p.kid} - ${p.taskName} - ${p.pts} نقطة</b><br><span style="font-size:12px;color:#777">${p.type=='photo'?'📷 مع صورة اثبات':'✅ بدون صورة'} • ${p.time}</span>${p.photo?`<img src="${p.photo}">`:''}${isParent?`<div style="display:flex;gap:8px;margin-top:10px"><button class="approveBtn" style="flex:1" onclick="approvePending('${p.id}')">قبول ✅ +${p.pts}</button><button class="rejectBtn" style="flex:1" onclick="rejectPending('${p.id}')">رفض ❌</button><button style="flex:1;background:#111;color:#fff;padding:10px 14px" onclick="deletePending('${p.id}')">حذف 🗑️</button></div>`:`<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><div style="font-size:13px;color:#B45309;flex:1">⏳ بانتظار موافقة بابا / ماما</div><button style="background:#111;color:#fff;padding:7px 10px;font-size:13px" onclick="deletePending('${p.id}')">حذف طلبي 🗑️</button></div>`}</div>`).join('');
-if(isParent){ document.getElementById('avatarList').innerHTML=S.kids.map(k=>`<div class="avatarRow">${avatarHtml(k,44)}<b style="flex:1">${k}</b><button class="smallBtn" style="background:#22C55E;color:#fff" onclick="pickAvatar('${k}')">تغيير صورة 📸</button><button class="smallBtn" onclick="removeAvatar('${k}')">حذف</button></div>`).join(''); }
+if(isParent){ document.getElementById('avatarList').innerHTML=S.kids.map(k=>`<div class="avatarRow">${avatarHtml(k,44)}<b style="flex:1">${k}</b><button class="smallBtn" style="background:#22C55E;color:#fff" onclick="pickAvatar('${k}')">تغيير صورة 📸</button><button class="smallBtn" onclick="removeAvatar('${k}')">حذف صورة</button><button class="smallBtn" style="background:#EF4444;color:#fff" onclick="deleteKid('${k}')">حذف الطفل 🗑️</button></div>`).join(''); }
 document.getElementById('totalBox').innerHTML='💰 <b>مجموع نقاطك هذا الأسبوع: '+totalPoints(current)+' ⭐</b><br><span style="font-size:12px;color:#666">نقاط '+DAY_NAMES[viewDay]+': '+dayPointsFor(current,dateKeyFrom(viewDate()))+' - تنجمع من السبت للجمعة</span>';
 document.getElementById('kidName').innerHTML=avatarHtml(current,28)+' 🌟 '+current+' • مكافآتي: '+countRewards(current)+' 🎁';
 document.getElementById('ptsKidName').innerText=current;
@@ -335,4 +345,4 @@ load();
 setInterval(load,8000);
 </script>
 </body>
-</html> 
+</html>
