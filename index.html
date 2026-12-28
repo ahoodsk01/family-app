@@ -4,44 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تطبيق العائلة</title>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Tahoma}
 body{margin:0;background:#f0f2f5;padding:16px}
-.card{background:#fff;border-radius:16px;padding:16px;max-width:500px;margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-h1,h2{text-align:center;margin:8px 0}
+.card{background:#fff;border-radius:16px;padding:16px;max-width:500px;margin:0 auto 12px}
+h1,h2{text-align:center}
 button{border:0;border-radius:12px;padding:12px;width:100%;font-size:16px;font-weight:700;cursor:pointer;background:#6c5ce7;color:#fff;margin-top:8px}
 button.sec{background:#eee;color:#222}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:8px;font-size:16px}
+button.kidbtn{background:#fff;color:#222;border:2px solid #eee}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:8px;font-size:16px}
 .task{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;border-radius:12px;padding:10px;margin-top:8px}
 .points{font-size:22px;font-weight:800;text-align:center;color:#6c5ce7}
-.kidbtn{background:#fff;color:#222;border:2px solid #eee}
-.kidbtn b{font-size:18px}
-#status{text-align:center;font-size:13px;color:#888}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>👨‍👩‍👧‍👦 تطبيق العائلة</h1>
-<div id="status">جاري الاتصال...</div>
-<div class="points" id="myPoints"></div>
-</div>
+<div class="card"><h1>👨‍👩‍👧‍👦 تطبيق العائلة</h1><div class="points" id="myPoints"></div><p id="status" style="text-align:center;color:#888">جاري الاتصال...</p></div>
 
 <div id="loginPage" class="card">
 <h2>من أنت؟</h2>
 <div id="kidsList"></div>
 <input id="passInput" type="password" inputmode="numeric" placeholder="كلمة السر">
 <button onclick="doLogin()">دخول</button>
-<p style="text-align:center;font-size:13px;color:#888">خالد 1111 - ريما 2222 - رفيف 3333 - تميم 4444 - الأب 0000</p>
+<p style="text-align:center;font-size:13px;color:#888">خالد 1111 - ريما 2222 - رفيف 3333 - تميم 4444</p>
 </div>
 
 <div id="appPage" class="card" style="display:none">
 <h2 id="welcome"></h2>
 <button class="sec" onclick="logout()">خروج</button>
 <h3>➕ مهمة جديدة</h3>
-<input id="taskName" placeholder="اسم المهمة مثلا: ترتيب الغرفة">
-<input id="taskPoints" type="number" value="10" placeholder="النقاط">
+<input id="taskName" placeholder="اسم المهمة">
+<input id="taskPoints" type="number" value="10">
 <button onclick="addTask()">إضافة المهمة</button>
 <h3>📋 مهامي</h3>
 <div id="tasksList"></div>
@@ -50,56 +43,57 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;ma
 </div>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCw2yIh9dYh2D1R8jv7g3P6Gqv0u8r9Yc",
-  authDomain: "family-app-b182b.firebaseapp.com",
-  databaseURL: "https://family-app-b182b-default-rtdb.firebaseio.com",
-  projectId: "family-app-b182b",
-  storageBucket: "family-app-b182b.firebasestorage.app",
-  messagingSenderId: "995249228371",
-  appId: "1:995249228371:web:ca5a9d3e7a2b8c1d9f4e5a6b"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const ref = db.ref("familyAppV9");
-
+const SUPABASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let data = null;
 let currentKid = null;
-
-const defaultData = {
-  kids: [
-    {name:"خالد", pass:"1111", points:0, tasks:[], rewards:[]},
-    {name:"ريما", pass:"2222", points:0, tasks:[], rewards:[]},
-    {name:"رفيف", pass:"3333", points:0, tasks:[], rewards:[]},
-    {name:"تميم", pass:"4444", points:0, tasks:[], rewards:[]}
-  ],
-  parentPass:"0000"
-};
-
-function saveAll(){
-  ref.set(data).catch(e=>{ document.getElementById("status").innerText="خطأ في الحفظ: "+e.message; });
+const defaultData = {kids:[
+  {name:"خالد",pass:"1111",points:0,tasks:[]},
+  {name:"ريما",pass:"2222",points:0,tasks:[]},
+  {name:"رفيف",pass:"3333",points:0,tasks:[]},
+  {name:"تميم",pass:"4444",points:0,tasks:[]}
+]};
+async function load(){
+  const res = await supabaseClient.from("family_data").select("data").eq("id",1).single();
+  if(res.error || !res.data || !res.data.data || !res.data.data.kids || res.data.data.kids.length===0){
+    data = defaultData;
+    await save();
+  } else data = res.data.data;
+  document.getElementById("status").innerText="✅ متصل - يزامن";
+  renderLogin();
+  if(currentKid!==null) renderApp();
 }
-
+async function save(){
+  await supabaseClient.from("family_data").update({data:data}).eq("id",1);
+}
 function renderLogin(){
-  const box=document.getElementById("kidsList");
-  box.innerHTML="";
+  const box=document.getElementById("kidsList"); box.innerHTML="";
   data.kids.forEach((k,i)=>{
-    const b=document.createElement("button");
-    b.className="kidbtn";
+    const b=document.createElement("button"); b.className="kidbtn";
     b.innerHTML="<b>"+k.name+"</b> - ⭐ "+k.points;
-    b.onclick=()=>{ currentKid=i; document.getElementById("passInput").focus(); };
+    b.onclick=()=>{currentKid=i; document.getElementById("passInput").focus();};
     box.appendChild(b);
   });
 }
-
 function renderApp(){
-  if(currentKid===null) return;
   const k=data.kids[currentKid];
   document.getElementById("welcome").innerText="أهلا "+k.name+" ⭐ "+k.points;
   document.getElementById("myPoints").innerText="⭐ "+k.points+" نقطة";
-  const tl=document.getElementById("tasksList");
-  tl.innerHTML="";
-  (k.tasks||[]).forEach((t,idx)=>{
-    const d=document.createElement("div");
-    d.className="task";
-    d.innerHTML="<span>"+(t.done?"✅ ":"")+t.name+" - "+t.points+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='
+  const tl=document.getElementById("tasksList"); tl.innerHTML="";
+  k.tasks.forEach((t,idx)=>{
+    const d=document.createElement("div"); d.className="task";
+    d.innerHTML="<span>"+(t.done?"✅ ":"")+t.name+" - "+t.points+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='completeTask("+idx+")'>"+(t.done?"تم":"أنجزت")+"</button>";
+    tl.appendChild(d);
+  });
+  const rl=document.getElementById("rewardsList"); rl.innerHTML="";
+  [{name:"ساعة جوال",cost:50},{name:"طلعة",cost:100},{name:"لعبة",cost:150}].forEach(r=>{
+    const d=document.createElement("div"); d.className="task";
+    d.innerHTML="<span>"+r.name+" - "+r.cost+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='buyReward(\""+r.name+"\","+r.cost+")'>شراء</button>";
+    rl.appendChild(d);
+  });
+}
+function doLogin(){
+  if(currentKid===null){alert("اختر اسمك أولا");return;}
+  const p=document.getElementById("passInput").value;
+  if(p===data.kids
