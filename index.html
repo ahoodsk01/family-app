@@ -28,15 +28,12 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 .progress{height:12px;background:#FFE0B2;border-radius:20px;overflow:hidden;margin-top:10px}
 .bar{height:100%;background:#4CAF50;width:0%;transition:.3s}
 .small{font-size:13px;color:#777;margin-top:8px;text-align:center}
-.reset{background:#FFE0B2;width:100%;margin-top:12px}
 .leader{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:2px solid #FFEEDD;margin-top:8px;font-size:14px}
 .leader img{width:36px;height:36px;border-radius:50%;object-fit:cover}
 .rewardItem{background:#FFFBEB;border:2px solid #FDE68A;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .delBtn{background:#FEE2E2!important;color:#DC2626!important;padding:6px 10px!important;font-size:12px}
-.smallBtn{padding:7px 10px;font-size:13px}
 .todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 .totalBox{background:#FFF7ED;border:2px solid #FFB347;padding:12px;border-radius:14px;text-align:center;margin-top:12px}
-.weekBox{background:#E0E7FF;border:2px solid #A5B4FC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 .tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .tab{flex:1;min-width:70px;padding:11px 4px;background:white;border-radius:14px;text-align:center;font-weight:bold;cursor:pointer;border:2px solid #FFE0B2;font-size:13px}
 .tab.active{background:#FF8A00;color:white;border-color:#FF8A00}
@@ -52,7 +49,6 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 </style>
 </head>
 <body>
-
 <div id="loginScreen" class="loginWrap">
 <div class="loginHeader"><div style="font-size:40px">🌟</div><h1>عائلتي</h1><div>من أنت؟ اختر اسمك</div><div style="font-size:13px;opacity:.9;margin-top:6px">تطبيق المهام والمكافآت للعائلة</div></div>
 <div class="loginCard" id="loginList"></div>
@@ -66,10 +62,9 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 <b>👨‍👩‍👧 دخول الأب / الأم</b>
 <input id="parentPin" placeholder="الرمز" class="pinInput" style="margin-top:10px">
 <button class="btn-add" style="width:100%;margin-top:10px;background:#6C5CE7" onclick="parentLogin()">دخول الأب / الأم</button>
-<div class="small">الرمز الافتراضي: 1234 - غيريه من صفحة الأب</div>
+<div class="small">الرمز الافتراضي: 1234</div>
 </div>
 </div>
-
 <div id="appScreen" style="display:none">
 <div class="header"><div id="headerTitle">🌟 عائلتي 🌟</div><div id="headerSub" style="font-size:13px;opacity:.9"></div></div>
 <div style="display:flex;gap:8px;margin-top:12px"><button onclick="refreshData()" style="flex:1;background:white;border:2px solid #FFE0B2">🔄 تحديث الآن</button><button onclick="logout()" style="flex:1;background:#FFE0B2">🚪 خروج</button></div>
@@ -81,20 +76,18 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 <div class="small">الشات داخل نفس الصفحة، الكل يشوفه</div>
 </div>
 </div>
-
 <script>
 const SUPABASE_URL="https://aofsvxozzuzjrmzqaxf.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvZnN2eG96enV6anJtempxYXhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYwMjc1MTcsImV4cCI6MjA4MTYwMzUxN30.r7gS-UKpKZf7m6c6j7I1bR-84mZf8vJ6b5j8k2f0";
-let S={children:[],tasks:[],rewards:[],chats:[],parentPin:"1234",weeklyGoal:500,logs:[]};
-let current=null, isParent=false, currentTab="all";
+let S={children:[],tasks:[],rewards:[],chats:[],parentPin:"1234",weeklyGoal:500};
+let current=null,isParent=false,currentTab="all";
 const todayStr=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s||"").replace(/</g,"&lt;");
-
 async function load(){
 try{
 let r=await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1&select=data",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
 let j=await r.json();
-if(j && j[0] && j[0].data){ S=Object.assign(S,j[0].data); if(!S.chats)S.chats=[]; if(!S.rewards)S.rewards=[]; }
+if(j&&j[0]&&j[0].data){S=Object.assign(S,j[0].data);if(!S.chats)S.chats=[];if(!S.rewards)S.rewards=[];}
 }catch(e){}
 render();
 }
@@ -104,52 +97,48 @@ await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1",{method:"PATCH",headers:
 }catch(e){}
 render();
 }
-function saveLocal(){ localStorage.setItem("family_backup",JSON.stringify(S)); }
-
 function render(){
-saveLocal();
 let loginList=document.getElementById("loginList");
 loginList.innerHTML="<b>اختر اسمك للدخول</b>"+(S.children.length?S.children.map((c,i)=>`<button class="loginBtn" onclick="loginChild(${i})"><img src="${c.avatar||'https://i.pravatar.cc/100?img='+i}"><b>${esc(c.name)}</b><span>👉</span></button>`).join(""):"<div class='small'>لا يوجد أعضاء بعد - أضيفي أول عضو</div>");
-if(!current && !isParent){ document.getElementById("loginScreen").style.display="block"; document.getElementById("appScreen").style.display="none"; return; }
-document.getElementById("loginScreen").style.display="none"; document.getElementById("appScreen").style.display="flex"; document.getElementById("appScreen").style.flexDirection="column";
+if(!current&&!isParent){document.getElementById("loginScreen").style.display="block";document.getElementById("appScreen").style.display="none";return;}
+document.getElementById("loginScreen").style.display="none";document.getElementById("appScreen").style.display="flex";document.getElementById("appScreen").style.flexDirection="column";
 document.getElementById("headerTitle").textContent=isParent?"👨‍👩‍👧 لوحة الأب / الأم":"🌟 أهلاً "+(current?current.name:"");
 document.getElementById("headerSub").textContent=isParent?"إدارة المهام والمكافآت والشات":"أنجز مهامك واجمع النقاط!";
-renderMain(); renderChat();
+renderMain();renderChat();
 }
 function renderChat(){
-let el=document.getElementById("chatList"); if(!el) return;
-if(!S.chats || !S.chats.length){ el.innerHTML="<div class='small'>لا توجد رسائل بعد - كوني أول من يرسل 💬</div>"; return; }
+let el=document.getElementById("chatList");if(!el)return;
+if(!S.chats||!S.chats.length){el.innerHTML="<div class='small'>لا توجد رسائل بعد - كوني أول من يرسل 💬</div>";return;}
 let me=isParent?"الأب / الأم":(current?current.name:"");
 el.innerHTML=S.chats.slice(-50).map(m=>`<div class="msg ${m.sender===me?'mine':'other'}"><b>${esc(m.sender)}</b>${esc(m.text)}<small>${m.time||""}</small></div>`).join("");
 el.scrollTop=el.scrollHeight;
 }
 async function sendChat(){
-let inp=document.getElementById("chatInput"); let txt=inp.value.trim(); if(!txt) return;
+let inp=document.getElementById("chatInput");let txt=inp.value.trim();if(!txt)return;
 let me=isParent?"الأب / الأم":(current?current.name:"");
-if(!S.chats) S.chats=[];
+if(!S.chats)S.chats=[];
 S.chats.push({sender:me,text:txt,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})});
-inp.value=""; await save();
+inp.value="";await save();
 }
 function addMember(){
-let n=document.getElementById("newName").value.trim(); if(!n) return alert("اكتبي الاسم");
+let n=document.getElementById("newName").value.trim();if(!n)return alert("اكتبي الاسم");
 let pin=document.getElementById("newPin").value.trim();
 S.children.push({name:n,pin:pin,points:0,avatar:"https://i.pravatar.cc/100?img="+(S.children.length+5),tasksDone:{}});
-document.getElementById("newName").value=""; document.getElementById("newPin").value=""; save();
+document.getElementById("newName").value="";document.getElementById("newPin").value="";save();
 }
 function loginChild(i){
 let c=S.children[i];
-if(c.pin){ let p=prompt("ادخل الرمز لـ "+c.name); if(p!==c.pin) return alert("الرمز خطأ"); }
-current=c; isParent=false; currentTab="all"; render();
+if(c.pin){let p=prompt("ادخل الرمز لـ "+c.name);if(p!==c.pin)return alert("الرمز خطأ");}
+current=c;isParent=false;currentTab="all";render();
 }
 function parentLogin(){
-if(document.getElementById("parentPin").value!==S.parentPin) return alert("الرمز خطأ");
-isParent=true; current=null; render();
+if(document.getElementById("parentPin").value!==S.parentPin)return alert("الرمز خطأ");
+isParent=true;current=null;render();
 }
-function logout(){ current=null; isParent=false; render(); }
-function refreshData(){ load(); }
-
+function logout(){current=null;isParent=false;render();}
+function refreshData(){load();}
 function renderMain(){
-let m=document.getElementById("main"); if(!m) return;
+let m=document.getElementById("main");if(!m)return;
 let html="";
 if(isParent){
 html+=`<div class="card"><b>👧 إدارة الأطفال</b><div id="childList"></div><div class="child"><input id="pChildName" placeholder="اسم الطفل"><button class="btn-add" onclick="parentAddChild()">إضافة</button></div></div>`;
@@ -162,15 +151,15 @@ document.getElementById("parentTasks").innerHTML=S.tasks.map((t,i)=>`<div class=
 document.getElementById("parentRewards").innerHTML=S.rewards.map((r,i)=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button class="delBtn" onclick="S.rewards.splice(${i},1);save()">حذف</button></div>`).join("");
 return;
 }
-let c=current; if(!c) return;
+let c=current;if(!c)return;
 let today=todayStr();
-let doneToday=S.tasks.filter(t=>c.tasksDone && c.tasksDone[t.name+"_"+today]).length;
+let doneToday=S.tasks.filter(t=>c.tasksDone&&c.tasksDone[t.name+"_"+today]).length;
 let total=S.tasks.length||1;
 html+=`<div class="todayBox">📅 مهام اليوم: ${doneToday} / ${total}</div>`;
 html+=`<div class="totalBox"><div style="font-size:26px">⭐ ${c.points||0} نقطة</div><div class="small">نقاطك الكلية</div></div>`;
 html+=`<div class="tabs"><div class="tab ${currentTab==='all'?'active':''}" onclick="currentTab='all';render()">الكل</div><div class="tab ${currentTab==='today'?'active':''}" onclick="currentTab='today';render()">اليوم</div><div class="tab ${currentTab==='done'?'active':''}" onclick="currentTab='done';render()">منجزة</div></div>`;
-let list=S.tasks.filter(t=>{ let k=t.name+"_"+today; let d=!!(c.tasksDone&&c.tasksDone[k]); if(currentTab==='today') return !d; if(currentTab==='done') return d; return true; });
-html+=`<div class="card"><b>📋 مهامي</b>${list.length?list.map(t=>{ let k=t.name+"_"+today; let d=!!(c.tasksDone&&c.tasksDone[k]); return `<div class="task ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="toggleTask('${esc(t.name)}')" style="width:22px;height:22px"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span></div>`}).join(""):"<div class='small'>لا توجد مهام</div>"}`;
+let list=S.tasks.filter(t=>{let k=t.name+"_"+today;let d=!!(c.tasksDone&&c.tasksDone[k]);if(currentTab==='today')return !d;if(currentTab==='done')return d;return true;});
+html+=`<div class="card"><b>📋 مهامي</b>${list.length?list.map(t=>{let k=t.name+"_"+today;let d=!!(c.tasksDone&&c.tasksDone[k]);return `<div class="task ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="toggleTask('${esc(t.name)}')" style="width:22px;height:22px"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span></div>`}).join(""):"<div class='small'>لا توجد مهام</div>"}`;
 html+=`<div class="progress"><div class="bar" style="width:${Math.round(doneToday/total*100)}%"></div></div><div class="small">${Math.round(doneToday/total*100)}% من مهام اليوم</div></div>`;
 html+=`<div class="rewardBig">🏆 لو وصلتي ${S.weeklyGoal} نقطة لك مفاجأة!</div>`;
 html+=`<div class="card"><b>🎁 المكافآت</b>${S.rewards.length?S.rewards.map(r=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button onclick="claimReward('${esc(r.name)}',${r.points})" style="background:#FF8A00;color:white">استبدال</button></div>`).join(""):"<div class='small'>لا توجد مكافآت بعد</div>"}</div>`;
@@ -178,20 +167,20 @@ html+=`<div class="card"><b>🏆 لوحة الشرف</b>${[...S.children].sort((
 m.innerHTML=html;
 }
 function toggleTask(name){
-let c=current; if(!c) return; let k=name+"_"+todayStr();
-if(!c.tasksDone) c.tasksDone={};
-let t=S.tasks.find(x=>x.name===name); if(!t) return;
-if(c.tasksDone[k]){ delete c.tasksDone[k]; c.points=Math.max(0,(c.points||0)-t.points); } else { c.tasksDone[k]=true; c.points=(c.points||0)+t.points; }
+let c=current;if(!c)return;let k=name+"_"+todayStr();
+if(!c.tasksDone)c.tasksDone={};
+let t=S.tasks.find(x=>x.name===name);if(!t)return;
+if(c.tasksDone[k]){delete c.tasksDone[k];c.points=Math.max(0,(c.points||0)-t.points);}else{c.tasksDone[k]=true;c.points=(c.points||0)+t.points;}
 save();
 }
 function claimReward(name,pts){
-if((current.points||0)<pts) return alert("نقاطك ما تكفي");
-current.points-=pts; save(); alert("مبروك! طلبتي: "+name);
+if((current.points||0)<pts)return alert("نقاطك ما تكفي");
+current.points-=pts;save();alert("مبروك! طلبتي: "+name);
 }
-function parentAddChild(){ let v=document.getElementById("pChildName").value.trim(); if(!v) return; S.children.push({name:v,pin:"",points:0,avatar:"https://i.pravatar.cc/100?img="+(S.children.length+10),tasksDone:{}}); save(); }
-function parentAddTask(){ let n=document.getElementById("pTaskName").value.trim(); let p=parseInt(document.getElementById("pTaskPts").value)||10; if(!n) return; S.tasks.push({name:n,points:p}); save(); }
-function parentAddReward(){ let n=document.getElementById("pRewardName").value.trim(); let p=parseInt(document.getElementById("pRewardPts").value)||100; if(!n) return; S.rewards.push({name:n,points:p}); save(); }
-document.getElementById("chatInput")?.addEventListener("keydown",e=>{ if(e.key==="Enter") sendChat(); });
+function parentAddChild(){let v=document.getElementById("pChildName").value.trim();if(!v)return;S.children.push({name:v,pin:"",points:0,avatar:"https://i.pravatar.cc/100?img="+(S.children.length+10),tasksDone:{}});save();}
+function parentAddTask(){let n=document.getElementById("pTaskName").value.trim();let p=parseInt(document.getElementById("pTaskPts").value)||10;if(!n)return;S.tasks.push({name:n,points:p});save();}
+function parentAddReward(){let n=document.getElementById("pRewardName").value.trim();let p=parseInt(document.getElementById("pRewardPts").value)||100;if(!n)return;S.rewards.push({name:n,points:p});save();}
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 load();
 </script>
 </body>
