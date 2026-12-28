@@ -114,8 +114,10 @@ function viewDate(){let w=getWeekInfo();let d=new Date(w.sat);d.setDate(w.sat.ge
 function viewKey(k){return k+'_'+dateKeyFrom(viewDate());}
 function getTasks(){return S.tasks;}
 function getKids(){return S.kids;}
-async function saveAll(){
-  try{ await fetch(API_URL,{method:"PATCH",headers:HEADERS,body:JSON.stringify({data:S})}); }catch(e){}
+try{
+let bodyText = '{"data":' + JSON.stringify(S) + '}';
+await fetch(API_URL,{method:"PATCH",headers:HEADERS,body:bodyText});
+}catch(e){}
 }
 async function load(){
   try{
