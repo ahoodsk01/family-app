@@ -20,7 +20,6 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-to
 </head>
 <body>
 <div class="card"><h1>👨‍👩‍👧‍👦 تطبيق العائلة</h1><div class="points" id="myPoints"></div><p id="status" style="text-align:center;color:#888">جاري الاتصال...</p></div>
-
 <div id="loginPage" class="card">
 <h2>من أنت؟</h2>
 <div id="kidsList"></div>
@@ -28,7 +27,6 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-to
 <button onclick="doLogin()">دخول</button>
 <p style="text-align:center;font-size:13px;color:#888">خالد 1111 - ريما 2222 - رفيف 3333 - تميم 4444</p>
 </div>
-
 <div id="appPage" class="card" style="display:none">
 <h2 id="welcome"></h2>
 <button class="sec" onclick="logout()">خروج</button>
@@ -41,11 +39,11 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-to
 <h3>🎁 المكافآت</h3>
 <div id="rewardsList"></div>
 </div>
-
 <script>
 const SUPABASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const ROW = 1;
 let data = null;
 let currentKid = null;
 const defaultData = {kids:[
@@ -55,17 +53,23 @@ const defaultData = {kids:[
   {name:"تميم",pass:"4444",points:0,tasks:[]}
 ]};
 async function load(){
-  const res = await supabaseClient.from("family_data").select("data").eq("id",1).single();
-  if(res.error || !res.data || !res.data.data || !res.data.data.kids || res.data.data.kids.length===0){
-    data = defaultData;
-    await save();
-  } else data = res.data.data;
-  document.getElementById("status").innerText="✅ متصل - يزامن";
-  renderLogin();
-  if(currentKid!==null) renderApp();
+  try{
+    const res = await client.from("family_data").select("data").eq("id", ROW).single();
+    if(res.error || !res.data || !res.data.data || !res.data.data.kids || res.data.data.kids.length===0){
+      data = defaultData;
+      await save();
+    } else {
+      data = res.data.data;
+    }
+    document.getElementById("status").innerText="✅ متصل - يزامن";
+    renderLogin();
+    if(currentKid!==null) renderApp();
+  }catch(e){
+    document.getElementById("status").innerText="خطأ: "+e.message;
+  }
 }
 async function save(){
-  await supabaseClient.from("family_data").update({data:data}).eq("id",1);
+  await client.from("family_data").update({data:data}).eq("id", ROW);
 }
 function renderLogin(){
   const box=document.getElementById("kidsList"); box.innerHTML="";
@@ -82,18 +86,4 @@ function renderApp(){
   document.getElementById("myPoints").innerText="⭐ "+k.points+" نقطة";
   const tl=document.getElementById("tasksList"); tl.innerHTML="";
   k.tasks.forEach((t,idx)=>{
-    const d=document.createElement("div"); d.className="task";
-    d.innerHTML="<span>"+(t.done?"✅ ":"")+t.name+" - "+t.points+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='completeTask("+idx+")'>"+(t.done?"تم":"أنجزت")+"</button>";
-    tl.appendChild(d);
-  });
-  const rl=document.getElementById("rewardsList"); rl.innerHTML="";
-  [{name:"ساعة جوال",cost:50},{name:"طلعة",cost:100},{name:"لعبة",cost:150}].forEach(r=>{
-    const d=document.createElement("div"); d.className="task";
-    d.innerHTML="<span>"+r.name+" - "+r.cost+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='buyReward(\""+r.name+"\","+r.cost+")'>شراء</button>";
-    rl.appendChild(d);
-  });
-}
-function doLogin(){
-  if(currentKid===null){alert("اختر اسمك أولا");return;}
-  const p=document.getElementById("passInput").value;
-  if(p===data.kids
+    const d=document.createElement
