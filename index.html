@@ -37,3 +37,162 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 .todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 .totalBox{background:#FFF7ED;border:2px solid #FFB347;padding:12px;border-radius:14px;text-align:center;margin-top:12px}
 .weekBox{background:#E0E7FF;border:2px solid #A5B4FC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.tab{flex:1;min-width:70px;padding:11px 4px;background:white;border-radius:14px;text-align:center;font-weight:bold;cursor:pointer;border:2px solid #FFE0B2;font-size:13px}
+.tab.active{background:#FF8A00;color:white;border-color:#FF8A00}
+.rewardBig{background:linear-gradient(135deg,#FFD93D,#FF9F43);color:white;border-radius:20px;padding:16px;text-align:center;margin-top:14px}
+.chatBox{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.msg{max-width:85%;padding:10px 12px;border-radius:16px;font-size:14px;line-height:1.4}
+.msg b{display:block;font-size:12px;margin-bottom:2px}
+.msg.mine{background:#FF8A00;color:white;align-self:flex-end;border-bottom-left-radius:4px}
+.msg.other{background:#F1F2F6;color:#333;align-self:flex-start;border-bottom-right-radius:4px}
+.msg small{font-size:11px;opacity:.7;display:block;margin-top:3px}
+.chatInputRow{display:flex;gap:8px;margin-top:10px}
+.chatInputRow input{flex:1;padding:12px;border:2px solid #FFE0B2;border-radius:12px;font-size:15px}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="loginWrap">
+<div class="loginHeader"><div style="font-size:40px">🌟</div><h1>عائلتي</h1><div>من أنت؟ اختر اسمك</div><div style="font-size:13px;opacity:.9;margin-top:6px">تطبيق المهام والمكافآت للعائلة</div></div>
+<div class="loginCard" id="loginList"></div>
+<div class="loginCard">
+<b>➕ إضافة عضو جديد</b>
+<input id="newName" placeholder="اسم العضو" style="width:100%;padding:12px;border:2px solid #FFE0B2;border-radius:12px;margin-top:10px;font-size:16px">
+<input id="newPin" placeholder="رمز سري (اختياري)" class="pinInput" style="margin-top:8px">
+<button class="btn-add" style="width:100%;margin-top:10px" onclick="addMember()">إضافة</button>
+</div>
+<div class="loginCard">
+<b>👨‍👩‍👧 دخول الأب / الأم</b>
+<input id="parentPin" placeholder="الرمز" class="pinInput" style="margin-top:10px">
+<button class="btn-add" style="width:100%;margin-top:10px;background:#6C5CE7" onclick="parentLogin()">دخول الأب / الأم</button>
+<div class="small">الرمز الافتراضي: 1234 - غيريه من صفحة الأب</div>
+</div>
+</div>
+
+<div id="appScreen" style="display:none">
+<div class="header"><div id="headerTitle">🌟 عائلتي 🌟</div><div id="headerSub" style="font-size:13px;opacity:.9"></div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button onclick="refreshData()" style="flex:1;background:white;border:2px solid #FFE0B2">🔄 تحديث الآن</button><button onclick="logout()" style="flex:1;background:#FFE0B2">🚪 خروج</button></div>
+<div id="main"></div>
+<div id="chatCard" class="card">
+<h3 style="margin:0">💬 شات العائلة</h3>
+<div id="chatList" class="chatBox"></div>
+<div class="chatInputRow"><input id="chatInput" placeholder="اكتب رسالة..."><button onclick="sendChat()" style="background:#FF8A00;color:white">إرسال</button></div>
+<div class="small">الشات داخل نفس الصفحة، الكل يشوفه</div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL="https://aofsvxozzuzjrmzqaxf.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvZnN2eG96enV6anJtempxYXhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYwMjc1MTcsImV4cCI6MjA4MTYwMzUxN30.r7gS-UKpKZf7m6c6j7I1bR-84mZf8vJ6b5j8k2f0";
+let S={children:[],tasks:[],rewards:[],chats:[],parentPin:"1234",weeklyGoal:500,logs:[]};
+let current=null, isParent=false, currentTab="all";
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s||"").replace(/</g,"&lt;");
+
+async function load(){
+try{
+let r=await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1&select=data",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+let j=await r.json();
+if(j && j[0] && j[0].data){ S=Object.assign(S,j[0].data); if(!S.chats)S.chats=[]; if(!S.rewards)S.rewards=[]; }
+}catch(e){}
+render();
+}
+async function save(){
+try{
+await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1",{method:"PATCH",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({data:S})});
+}catch(e){}
+render();
+}
+function saveLocal(){ localStorage.setItem("family_backup",JSON.stringify(S)); }
+
+function render(){
+saveLocal();
+let loginList=document.getElementById("loginList");
+loginList.innerHTML="<b>اختر اسمك للدخول</b>"+(S.children.length?S.children.map((c,i)=>`<button class="loginBtn" onclick="loginChild(${i})"><img src="${c.avatar||'https://i.pravatar.cc/100?img='+i}"><b>${esc(c.name)}</b><span>👉</span></button>`).join(""):"<div class='small'>لا يوجد أعضاء بعد - أضيفي أول عضو</div>");
+if(!current && !isParent){ document.getElementById("loginScreen").style.display="block"; document.getElementById("appScreen").style.display="none"; return; }
+document.getElementById("loginScreen").style.display="none"; document.getElementById("appScreen").style.display="flex"; document.getElementById("appScreen").style.flexDirection="column";
+document.getElementById("headerTitle").textContent=isParent?"👨‍👩‍👧 لوحة الأب / الأم":"🌟 أهلاً "+(current?current.name:"");
+document.getElementById("headerSub").textContent=isParent?"إدارة المهام والمكافآت والشات":"أنجز مهامك واجمع النقاط!";
+renderMain(); renderChat();
+}
+function renderChat(){
+let el=document.getElementById("chatList"); if(!el) return;
+if(!S.chats || !S.chats.length){ el.innerHTML="<div class='small'>لا توجد رسائل بعد - كوني أول من يرسل 💬</div>"; return; }
+let me=isParent?"الأب / الأم":(current?current.name:"");
+el.innerHTML=S.chats.slice(-50).map(m=>`<div class="msg ${m.sender===me?'mine':'other'}"><b>${esc(m.sender)}</b>${esc(m.text)}<small>${m.time||""}</small></div>`).join("");
+el.scrollTop=el.scrollHeight;
+}
+async function sendChat(){
+let inp=document.getElementById("chatInput"); let txt=inp.value.trim(); if(!txt) return;
+let me=isParent?"الأب / الأم":(current?current.name:"");
+if(!S.chats) S.chats=[];
+S.chats.push({sender:me,text:txt,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})});
+inp.value=""; await save();
+}
+function addMember(){
+let n=document.getElementById("newName").value.trim(); if(!n) return alert("اكتبي الاسم");
+let pin=document.getElementById("newPin").value.trim();
+S.children.push({name:n,pin:pin,points:0,avatar:"https://i.pravatar.cc/100?img="+(S.children.length+5),tasksDone:{}});
+document.getElementById("newName").value=""; document.getElementById("newPin").value=""; save();
+}
+function loginChild(i){
+let c=S.children[i];
+if(c.pin){ let p=prompt("ادخل الرمز لـ "+c.name); if(p!==c.pin) return alert("الرمز خطأ"); }
+current=c; isParent=false; currentTab="all"; render();
+}
+function parentLogin(){
+if(document.getElementById("parentPin").value!==S.parentPin) return alert("الرمز خطأ");
+isParent=true; current=null; render();
+}
+function logout(){ current=null; isParent=false; render(); }
+function refreshData(){ load(); }
+
+function renderMain(){
+let m=document.getElementById("main"); if(!m) return;
+let html="";
+if(isParent){
+html+=`<div class="card"><b>👧 إدارة الأطفال</b><div id="childList"></div><div class="child"><input id="pChildName" placeholder="اسم الطفل"><button class="btn-add" onclick="parentAddChild()">إضافة</button></div></div>`;
+html+=`<div class="card"><b>📝 إضافة مهمة</b><div class="child"><input id="pTaskName" placeholder="اسم المهمة"><input id="pTaskPts" type="number" value="10" style="max-width:80px"><button class="btn-add" onclick="parentAddTask()">إضافة</button></div><div id="parentTasks"></div></div>`;
+html+=`<div class="card"><b>🎁 إضافة مكافأة</b><div class="child"><input id="pRewardName" placeholder="اسم المكافأة"><input id="pRewardPts" type="number" value="100" style="max-width:80px"><button class="btn-add" onclick="parentAddReward()">إضافة</button></div><div id="parentRewards"></div></div>`;
+html+=`<div class="card"><b>🔑 رمز الأب / الأم</b><div class="child"><input id="pPin" value="${S.parentPin}"><button class="btn-add" onclick="S.parentPin=document.getElementById('pPin').value;save();alert('تم')">حفظ</button></div></div>`;
+m.innerHTML=html;
+document.getElementById("childList").innerHTML=S.children.map((c,i)=>`<div class="leader"><span style="display:flex;gap:8px;align-items:center"><img src="${c.avatar}"><b>${esc(c.name)}</b></span><span>⭐ ${c.points||0}</span><button class="delBtn" onclick="S.children.splice(${i},1);save()">حذف</button></div>`).join("");
+document.getElementById("parentTasks").innerHTML=S.tasks.map((t,i)=>`<div class="task"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span><button class="delBtn" onclick="S.tasks.splice(${i},1);save()">حذف</button></div>`).join("");
+document.getElementById("parentRewards").innerHTML=S.rewards.map((r,i)=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button class="delBtn" onclick="S.rewards.splice(${i},1);save()">حذف</button></div>`).join("");
+return;
+}
+let c=current; if(!c) return;
+let today=todayStr();
+let doneToday=S.tasks.filter(t=>c.tasksDone && c.tasksDone[t.name+"_"+today]).length;
+let total=S.tasks.length||1;
+html+=`<div class="todayBox">📅 مهام اليوم: ${doneToday} / ${total}</div>`;
+html+=`<div class="totalBox"><div style="font-size:26px">⭐ ${c.points||0} نقطة</div><div class="small">نقاطك الكلية</div></div>`;
+html+=`<div class="tabs"><div class="tab ${currentTab==='all'?'active':''}" onclick="currentTab='all';render()">الكل</div><div class="tab ${currentTab==='today'?'active':''}" onclick="currentTab='today';render()">اليوم</div><div class="tab ${currentTab==='done'?'active':''}" onclick="currentTab='done';render()">منجزة</div></div>`;
+let list=S.tasks.filter(t=>{ let k=t.name+"_"+today; let d=!!(c.tasksDone&&c.tasksDone[k]); if(currentTab==='today') return !d; if(currentTab==='done') return d; return true; });
+html+=`<div class="card"><b>📋 مهامي</b>${list.length?list.map(t=>{ let k=t.name+"_"+today; let d=!!(c.tasksDone&&c.tasksDone[k]); return `<div class="task ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="toggleTask('${esc(t.name)}')" style="width:22px;height:22px"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span></div>`}).join(""):"<div class='small'>لا توجد مهام</div>"}`;
+html+=`<div class="progress"><div class="bar" style="width:${Math.round(doneToday/total*100)}%"></div></div><div class="small">${Math.round(doneToday/total*100)}% من مهام اليوم</div></div>`;
+html+=`<div class="rewardBig">🏆 لو وصلتي ${S.weeklyGoal} نقطة لك مفاجأة!</div>`;
+html+=`<div class="card"><b>🎁 المكافآت</b>${S.rewards.length?S.rewards.map(r=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button onclick="claimReward('${esc(r.name)}',${r.points})" style="background:#FF8A00;color:white">استبدال</button></div>`).join(""):"<div class='small'>لا توجد مكافآت بعد</div>"}</div>`;
+html+=`<div class="card"><b>🏆 لوحة الشرف</b>${[...S.children].sort((a,b)=>(b.points||0)-(a.points||0)).map((x,i)=>`<div class="leader"><span>${i+1}. ${esc(x.name)}</span><span>⭐ ${x.points||0}</span></div>`).join("")}</div>`;
+m.innerHTML=html;
+}
+function toggleTask(name){
+let c=current; if(!c) return; let k=name+"_"+todayStr();
+if(!c.tasksDone) c.tasksDone={};
+let t=S.tasks.find(x=>x.name===name); if(!t) return;
+if(c.tasksDone[k]){ delete c.tasksDone[k]; c.points=Math.max(0,(c.points||0)-t.points); } else { c.tasksDone[k]=true; c.points=(c.points||0)+t.points; }
+save();
+}
+function claimReward(name,pts){
+if((current.points||0)<pts) return alert("نقاطك ما تكفي");
+current.points-=pts; save(); alert("مبروك! طلبتي: "+name);
+}
+function parentAddChild(){ let v=document.getElementById("pChildName").value.trim(); if(!v) return; S.children.push({name:v,pin:"",points:0,avatar:"https://i.pravatar.cc/100?img="+(S.children.length+10),tasksDone:{}}); save(); }
+function parentAddTask(){ let n=document.getElementById("pTaskName").value.trim(); let p=parseInt(document.getElementById("pTaskPts").value)||10; if(!n) return; S.tasks.push({name:n,points:p}); save(); }
+function parentAddReward(){ let n=document.getElementById("pRewardName").value.trim(); let p=parseInt(document.getElementById("pRewardPts").value)||100; if(!n) return; S.rewards.push({name:n,points:p}); save(); }
+document.getElementById("chatInput")?.addEventListener("keydown",e=>{ if(e.key==="Enter") sendChat(); });
+load();
+</script>
+</body>
+</html>
