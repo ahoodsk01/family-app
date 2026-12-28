@@ -41,39 +41,4 @@ input,textarea,select{padding:13px;border:2px solid #FFE0E6;border-radius:14px;f
 .msg small{font-size:11px;opacity:.7;display:block;margin-top:4px}
 .chat-input-row{display:flex;gap:8px;margin-top:10px}
 .chat-input-row input{flex:1}
-.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#FFE0E6;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-</style>
-</head>
-<body>
-<div class="header">
-<h1>🌙 عائلتي 🌸</h1>
-<p>أهلاً بعائلتنا الحلوة 💖 <span style="font-size:12px;color:#00B894;font-weight:bold">🟢 متصل تلقائياً</span></p>
-<span class="badge" id="totalBadge">مجموع اليوم: 28 نقطة</span>
-<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-<button class="btn-main big-btn" onclick="showSection('kidsLogin')">👧👦 أنا طفل</button>
-<button class="btn-blue big-btn" onclick="showSection('parentLogin')">👨‍👩‍👧 الأب / الأم</button>
-</div>
-<div style="display:flex;gap:8px;margin-top:8px">
-<button class="btn-light" style="flex:1" onclick="showSection('board')">🏆 لوحة العائلة</button>
-<button class="btn-green" style="flex:1" onclick="showSection('chatSection')">💬 شات العائلة <span id="chatBadge" class="badge">0</span></button>
-</div>
-</div>
-<div class="card" id="kidsLogin" style="display:none"><b>👧👦 دخول الطفل</b><div id="kidsList"></div><button class="btn-light" style="width:100%;margin-top:10px" onclick="showSection('home')">⬅️ رجوع</button></div>
-<div id="kidPage" style="display:none">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b id="kidName">صفحتي</b><button class="btn-light" style="padding:8px 12px" onclick="logoutKid()">خروج 🚪</button></div></div>
-<div class="tabs"><div class="tab active" onclick="setDay(0,this)">السبت</div><div class="tab" onclick="setDay(1,this)">الأحد</div><div class="tab" onclick="setDay(2,this)">الاثنين</div><div class="tab" onclick="setDay(3,this)">الثلاثاء</div><div class="tab" onclick="setDay(4,this)">الأربعاء</div><div class="tab" onclick="setDay(5,this)">الخميس</div><div class="tab" onclick="setDay(6,this)">الجمعة</div></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>مهامي اليوم</b><span class="points" id="dayPoints">0 نقطة</span></div><div class="progress"><div class="bar" id="bar"></div></div><div id="tasks"></div><div class="small" id="weekTotal"></div></div>
-<div class="card" style="background:linear-gradient(135deg,#FFD93D,#FF9F43);color:white;text-align:center"><h2 id="rewardTitle" style="margin:0">🎁 مكافأتي</h2><p id="rewardText"></p></div>
-<button class="btn-green" style="width:100%;margin-top:12px" onclick="showSection('chatSection')">💬 افتح شات العائلة</button>
-</div>
-<div class="card" id="board" style="display:none"><b>🏆 لوحة العائلة</b><div id="boardList"></div><div class="card" style="background:#FFF9DB"><b>🎁 المكافأة</b><p id="boardReward"></p></div><button class="btn-light" style="width:100%;margin-top:10px" onclick="showSection('home')">⬅️ رجوع</button></div>
-<div class="card" id="chatSection" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>💬 شات العائلة</b><button class="btn-light" style="padding:8px 12px" onclick="showSection('home')">رجوع ⬅️</button></div>
-<p style="font-size:13px;color:#666">تلقائي - اللي تكتبه يطلع عند الكل لحاله 💖</p>
-<div style="margin-bottom:10px"><label style="font-size:13px;font-weight:bold">أنا مين؟</label><select id="chatSender" style="margin-top:6px"></select></div>
-<div class="chat-box" id="chatBox"></div>
-<div class="chat-input-row"><input id="chatInput" placeholder="اكتب رسالتك للعائلة... 💖" onkeypress="if(event.key==='Enter') sendChat()"><button class="btn-blue" onclick="sendChat()">إرسال ➤</button></div>
-<div class="row"><button class="btn-light" style="flex:1" onclick="clearChat()">🗑️ مسح الشات</button></div>
-</div>
-<div class="card" id="parentLogin" style="display:none"><b>🔐 دخول الأب أو الأم</b><div style="display:flex;gap:10px;margin-top:10px"><button class="btn-blue" style="flex:1;padding:16px" onclick="loginParent('الأب')">👨 صفحة الأب</button><button class="btn-main" style="flex:1;padding:16px" onclick="loginParent('الأم')">👩 صفحة الأم</button></div><button class="btn-light" style="width:100%;
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#FFE0E6
