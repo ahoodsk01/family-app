@@ -12,6 +12,7 @@ body{margin:0;background:#FFF7ED;padding:15px;color:#333}
 .loginHeader h1{margin:0;font-size:34px}
 .loginCard{background:white;border-radius:24px;padding:18px;margin-top:16px;box-shadow:0 8px 25px rgba(0,0,0,.08)}
 .loginBtn{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:18px;border:2px solid #FFE0B2;background:#FFFDF8;margin-top:10px;font-size:18px;font-weight:bold;cursor:pointer}
+.loginBtn img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .loginBtn b{flex:1;text-align:right}
 .pinInput{width:100%;padding:16px;border-radius:14px;border:2px solid #FFE0B2;font-size:18px;text-align:center;letter-spacing:6px}
 .btn-add{background:#FF8A00;color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
@@ -22,20 +23,39 @@ body{margin:0;background:#FFF7ED;padding:15px;color:#333}
 button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
 .task{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:2px solid #FFEEDD;border-radius:14px;padding:12px;margin-top:10px;flex-wrap:wrap}
 .task.done{opacity:.6;background:#E8F5E9;border-color:#A5D6A7}
+.task.pending{background:#FFFBEB;border-color:#F59E0B}
 .task b{flex:1;font-size:15px;min-width:120px}
 .points{background:#FFF3E0;color:#E65100;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
 .progress{height:12px;background:#FFE0B2;border-radius:20px;overflow:hidden;margin-top:10px}
 .bar{height:100%;background:#4CAF50;width:0%;transition:.3s}
 .small{font-size:13px;color:#777;margin-top:8px;text-align:center}
+.reset{background:#FFE0B2;width:100%;margin-top:12px}
 .leader{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:2px solid #FFEEDD;margin-top:8px;font-size:14px}
+.leader img{width:36px;height:36px;border-radius:50%;object-fit:cover}
 .rewardItem{background:#FFFBEB;border:2px solid #FDE68A;padding:10px 12px;border-radius:14px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .delBtn{background:#FEE2E2!important;color:#DC2626!important;padding:6px 10px!important;font-size:12px}
+.pinBox2{background:#FFF7ED;border:2px dashed #FFB347;padding:12px;border-radius:14px;margin-top:12px}
+.ptsBtn{flex:1;padding:10px 4px;font-size:14px}
+.ptsBtn.add{background:#DCFCE7;color:#166534}
+.ptsBtn.sub{background:#FEE2E2;color:#991B1B}
+.ptsBtn.resetP{background:#111;color:#fff}
+.pendingCard{background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:12px;margin-top:10px}
+.pendingCard img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+.approveBtn{background:#22C55E;color:#fff;padding:10px 14px}
+.rejectBtn{background:#EF4444;color:#fff;padding:10px 14px}
+.smallBtn{padding:7px 10px;font-size:13px}
 .todayBox{background:#DCFCE7;border:2px solid #86EFAC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 .totalBox{background:#FFF7ED;border:2px solid #FFB347;padding:12px;border-radius:14px;text-align:center;margin-top:12px}
+.weekBox{background:#E0E7FF;border:2px solid #A5B4FC;padding:10px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px}
 .tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .tab{flex:1;min-width:70px;padding:11px 4px;background:white;border-radius:14px;text-align:center;font-weight:bold;cursor:pointer;border:2px solid #FFE0B2;font-size:13px}
 .tab.active{background:#FF8A00;color:white;border-color:#FF8A00}
+.tab.today{border-color:#22C55E;box-shadow:0 0 0 2px #BBF7D0}
 .rewardBig{background:linear-gradient(135deg,#FFD93D,#FF9F43);color:white;border-radius:20px;padding:16px;text-align:center;margin-top:14px}
+.notifBar{background:#EF4444;color:#fff;padding:12px;border-radius:14px;text-align:center;font-weight:bold;margin-top:12px;display:none;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+.avatarRow{display:flex;align-items:center;gap:8px;margin-top:10px;background:#FFFDF8;border:2px solid #FFEEDD;border-radius:12px;padding:8px}
+.avatarRow img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .chatBox{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
 .msg{max-width:85%;padding:10px 12px;border-radius:16px;font-size:14px;line-height:1.4}
 .msg b{display:block;font-size:12px;margin-bottom:2px}
@@ -44,163 +64,275 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 .msg small{font-size:11px;opacity:.7;display:block;margin-top:3px}
 .chatInputRow{display:flex;gap:8px;margin-top:10px}
 .chatInputRow input{flex:1;padding:12px;border:2px solid #FFE0B2;border-radius:12px;font-size:15px}
-.avatarCircle{width:44px;height:44px;border-radius:50%;background:#FFE0B2;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden}
-.avatarCircle img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
 <div id="loginScreen" class="loginWrap">
-<div class="loginHeader"><div style="font-size:40px">🌟</div><h1>عائلتي</h1><div>من أنت؟ اختر اسمك</div><div style="font-size:13px;opacity:.9;margin-top:6px">تطبيق المهام والمكافآت للعائلة</div></div>
-<div class="loginCard" id="loginList"></div>
-<div class="loginCard">
-<b>➕ إضافة عضو جديد</b>
-<input id="newName" placeholder="اسم العضو" style="width:100%;padding:12px;border:2px solid #FFE0B2;border-radius:12px;margin-top:10px;font-size:16px">
-<input id="newPin" placeholder="رمز سري (اختياري)" class="pinInput" style="margin-top:8px">
-<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><label style="font-size:13px">📷 صورة العضو:</label><input type="file" id="newAvatarFile" accept="image/*"><span id="newAvatarPreview"></span></div>
-<button class="btn-add" style="width:100%;margin-top:10px" onclick="addMember()">إضافة</button>
-</div>
-<div class="loginCard">
-<b>👨‍👩‍👧 دخول الأب / الأم</b>
-<input id="parentPin" placeholder="الرمز" class="pinInput" style="margin-top:10px">
-<button class="btn-add" style="width:100%;margin-top:10px;background:#6C5CE7" onclick="parentLogin()">دخول الأب / الأم</button>
-<div class="small">الرمز الافتراضي: 1234</div>
+<div class="loginHeader"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية • نقاط تتجمع أسبوع كامل • مكافآت حلوة</p><p style="font-size:13px;margin-top:10px">📅 من السبت للجمعة - تتصفر كل سبت</p></div>
+<div class="loginCard"><b style="font-size:18px">👧👦 من انت؟ اختر اسمك</b><div id="loginBtns"></div>
+<div id="pinBox" style="display:none;margin-top:16px"><div id="pinTitle" style="font-weight:bold;margin-bottom:8px;text-align:center"></div><input id="pinInput" class="pinInput" type="password" inputmode="numeric" placeholder="••••"><button class="btn-add" style="width:100%;margin-top:10px;font-size:17px" onclick="tryLogin()">دخول ➤</button><div id="pinError" style="color:red;font-size:13px;text-align:center;margin-top:8px"></div></div>
+<div id="syncStatus" style="font-size:12px;color:#888;text-align:center;margin-top:12px">⏳ جاري الاتصال...</div>
+<div style="text-align:center;color:#999;font-size:12px;margin-top:8px">خالد 1111 • ريما 2222 • رفيف 3333 • تميم 4444 • بابا / ماما 9999</div>
 </div>
 </div>
 <div id="appScreen" style="display:none">
-<div class="header"><div id="headerTitle">🌟 عائلتي 🌟</div><div id="headerSub" style="font-size:13px;opacity:.9"></div></div>
-<div style="display:flex;gap:8px;margin-top:12px"><button onclick="refreshData()" style="flex:1;background:white;border:2px solid #FFE0B2">🔄 تحديث الآن</button><button onclick="logout()" style="flex:1;background:#FFE0B2">🚪 خروج</button></div>
-<div id="main"></div>
+<div class="header"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية - النقاط تنجمع أسبوع كامل</p></div>
+<div style="text-align:center;margin-top:10px"><button onclick="logout()" style="background:none;color:#888;text-decoration:underline">خروج / تغيير المستخدم</button><div id="welcome" style="font-weight:bold;margin-top:4px"></div><br><button onclick="enableNotif()" style="background:#111;color:#fff;font-size:13px;margin-top:6px">🔔 تفعيل تنبيه الطلبات</button></div>
+<div id="notifBar" class="notifBar" onclick="document.getElementById('pendingCard').scrollIntoView({behavior:'smooth'})">🔔 وصل طلب جديد! اضغط هنا ⬇️</div>
+<div class="todayBox" id="todayBox"></div>
+<div class="weekBox" id="weekBox"></div>
+<div class="totalBox" id="totalBox"></div>
+<div class="card" id="kidSelectCard"><b>👧👦 الأطفال:</b><div id="kids" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div><div class="child" id="addKidRow"><input id="newKid" placeholder="اسم الطفل الجديد..."><button class="btn-add" onclick="addKid()">إضافة +</button></div></div>
+<div class="tabs" id="weekTabs"></div>
+<div class="card" id="pendingCard" style="display:none"><b>⏳ طلبات بانتظار موافقة بابا / ماما</b><div id="pendingList"></div></div>
 <div class="card">
-<h3 style="margin:0">💬 شات العائلة</h3>
-<div id="chatList" class="chatBox"></div>
-<div class="chatInputRow"><input id="chatInput" placeholder="اكتب رسالة..."><button onclick="sendChat()" style="background:#FF8A00;color:white">إرسال</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="kidName">اختر طفل</b><span class="points" id="dayPoints">0 / 28 نقطة</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="tasks"></div>
+<div class="small" id="weekTotal">مجموع الأسبوع: 0</div>
+<button class="reset" onclick="resetDay()">🔄 إعادة تعيين مهام اليوم المعروض فقط</button>
 </div>
+<div class="rewardBig"><h2 id="rewardTitle">🎁 مكافأتك</h2><p id="rewardText">اجمع نقاطك</p></div>
+<div class="card"><b>🔐 رقمي السري</b><div class="pinBox2"><div style="font-size:13px;color:#666">انت الحين: <b id="myNamePin"></b></div><div class="child"><input id="newPinInput" type="password" inputmode="numeric" placeholder="اكتب رقمك السري الجديد..."><button class="btn-add" style="background:#22C55E" onclick="changeMyPin()">حفظ رقمي الجديد ✅</button></div></div></div>
+<div class="card" id="parentTools" style="display:none">
+<b>👨‍👩‍👧 تحكم بابا / ماما</b>
+<div style="font-size:13px;margin-top:10px">⭐ التحكم بنقاط <b id="ptsKidName"></b> هذا الأسبوع - النقاط الإضافية: <b id="bonusVal">0</b></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="ptsBtn add" onclick="addPoints(5)">+5 ⭐</button><button class="ptsBtn add" onclick="addPoints(10)">+10 ⭐</button><button class="ptsBtn add" onclick="addPoints(20)">+20 ⭐</button><button class="ptsBtn sub" onclick="addPoints(-5)">-5</button><button class="ptsBtn sub" onclick="addPoints(-10)">-10</button></div>
+<div class="child"><input id="customPts" type="number" placeholder="عدد نقاط مخصص..."><button class="btn-add" onclick="addCustomPoints()">تطبيق</button></div>
+<button class="ptsBtn resetP" style="width:100%;margin-top:8px" onclick="resetPoints()">🔄 تصفير نقاط هذا الطفل لهذا الأسبوع</button>
+<hr><b>📸 صور الأطفال</b><div id="avatarList"></div>
+<hr><b>🎁 التحكم بالمكافآت</b>
+<div class="child"><input id="rewardInput" placeholder="اكتب المكافأة..."><button class="btn-add" style="background:#22C55E" onclick="giveReward()">اعط مكافأة 🎁</button></div>
+<hr><b>📋 التحكم بالمهام اليومية</b>
+<div class="child"><input id="newTaskInput" placeholder="أضف مهمة يومية جديدة للكل..."><button class="btn-add" onclick="addTaskByParent()">إضافة +</button></div>
 </div>
+<div class="card"><b>🏆 الصفحة الرئيسية - هذا الأسبوع</b><div id="rewardsList"></div><h4 style="margin:16px 0 0">📊 كم جمع كل واحد هذا الأسبوع؟</h4><div id="leaderboard"></div></div>
+<div class="card"><b>💬 شات العائلة</b><div id="chatList" class="chatBox"></div><div class="chatInputRow"><input id="chatInput" placeholder="اكتب رسالة..."><button onclick="sendChat()" style="background:#FF8A00;color:white">إرسال</button></div></div>
+</div>
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="onPhotoSelected(event)">
+<input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="onAvatarSelected(event)">
 <script>
-const SUPABASE_URL="https://aofsvxozzuzjrmzqaxf.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvZnN2eG96enV6anJtempxYXhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYwMjc1MTcsImV4cCI6MjA4MTYwMzUxN30.r7gS-UKpKZf7m6c6j7I1bR-84mZf8vJ6b5j8k2f0";
-let S={children:[],tasks:[],rewards:[],chats:[],parentPin:"1234",weeklyGoal:500};
-let current=null,isParent=false,currentTab="all",loaded=false,newAvatarData="";
-const todayStr=()=>new Date().toISOString().slice(0,10);
-const esc=s=>String(s||"").replace(/</g,"&lt;");
-function avatarHTML(c,size){
-if(c.avatar && c.avatar.startsWith("data:")) return `<span class="avatarCircle"><img src="${c.avatar}"></span>`;
-if(c.avatar && c.avatar.startsWith("http")) return `<span class="avatarCircle"><img src="${c.avatar}" onerror="this.parentElement.textContent='👧'"></span>`;
-return `<span class="avatarCircle">${c.emoji||"👧"}</span>`;
+const BASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co/rest/v1/family_data";
+const API_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
+const HEADERS = {apikey:API_KEY, Authorization:"Bearer "+API_KEY, "Content-Type":"application/json", Prefer:"return=minimal"};
+let S = null;
+let ROW_ID = null;
+let DEFAULT_TASKS=[{n:"ترتيب السرير + الغرفة",p:3},{n:"المذاكرة",p:4},{n:"المساعدة لإخوانك بتحفيظ آية أو قراءة كلمات",p:3},{n:"صلاة الفجر",p:3},{n:"صلاة الظهر",p:2},{n:"صلاة العصر",p:2},{n:"صلاة المغرب",p:2},{n:"صلاة العشاء",p:2},{n:"قراءة القرآن 10 دقائق",p:3},{n:"أذكار الصباح",p:1},{n:"أذكار المساء",p:1},{n:"قراءة كتاب 10 دقائق",p:2}];
+let DEFAULT_PINS={"خالد":"1111","ريما":"2222","رفيف":"3333","تميم":"4444","__parent":"9999"};
+let current="خالد";
+let isParent=false;
+let selectedLogin=null;
+let loaded=false;
+let pendingTaskIndex=null;
+let viewDay=0;
+let lastPendingCount=0;
+let avatarFor=null;
+let notifOn=false;
+const DAY_NAMES=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+function makeEmpty(){
+let o={};
+o.tasks=DEFAULT_TASKS;
+o.pins=DEFAULT_PINS;
+o.kids=["خالد","ريما","رفيف","تميم"];
+o.data={};
+o.rewards=[];
+o.activity=[];
+o.bonusPoints={};
+o.pending=[];
+o.avatars={};
+o.chats=[];
+return o;
+}
+function ensureAvatars(){ if(!S.avatars) S.avatars={}; }
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function dateKeyFrom(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function todayLabel(){return new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function getWeekInfo(){let now=new Date();now.setHours(0,0,0,0);let day=now.getDay();let diff=(day+1)%7;let sat=new Date(now);sat.setDate(now.getDate()-diff);let fri=new Date(sat);fri.setDate(sat.getDate()+6);return{sat:sat,fri:fri,weekKey:sat.getFullYear()+'-'+(sat.getMonth()+1)+'-'+sat.getDate()};}
+function weekLabel(){let w=getWeekInfo();let f=(d)=>d.toLocaleDateString('ar-SA',{day:'numeric',month:'long'});return '📅 أسبوع '+f(w.sat)+' - '+f(w.fri)+' (من السبت للجمعة) - النقاط تنجمع طول الأسبوع';}
+function isInThisWeek(s){let p=s.split('-');let d=new Date(p[0],p[1]-1,p[2]);d.setHours(0,0,0,0);let w=getWeekInfo();return d>=w.sat && d<=w.fri;}
+function viewDate(){let w=getWeekInfo();let d=new Date(w.sat);d.setDate(w.sat.getDate()+viewDay);return d;}
+function viewKey(k){return k+'_'+dateKeyFrom(viewDate());}
+function playBeep(){ try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=880; o.type='sine'; g.gain.value=0.2; o.start(); setTimeout(()=>{o.frequency.value=660;},150); setTimeout(()=>{o.stop();},350); }catch(e){} try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){} }
+function enableNotif(){ notifOn=true; if('Notification' in window){ Notification.requestPermission().then(()=>{ alert('تم تفعيل التنبيه 🔔'); }); } else { alert('تم تفعيل التنبيه 🔔 داخل التطبيق'); } }
+function checkNewPending(){
+let c = S.pending.filter(p=>p.status=='pending' && p.date==todayKey()).length;
+if(c > lastPendingCount && lastPendingCount !== -1){
+if(isParent){
+document.getElementById('notifBar').style.display='block';
+playBeep();
+document.title='🔔 ('+c+') طلب جديد - عائلتي';
+if(notifOn && 'Notification' in window && Notification.permission=='granted'){ new Notification('🔔 طلب جديد في عائلتي', {body:'وصل طلب جديد بانتظار موافقتك'}); }
+setTimeout(()=>{ document.title='عائلتي'; },5000);
+} else {
+if(c > 0) document.getElementById('notifBar').style.display='none';
+}
+}
+if(c===0) document.getElementById('notifBar').style.display='none';
+lastPendingCount=c;
+}
+async function saveAll(){
+if(ROW_ID===null) return;
+try{
+ensureAvatars();
+if(!S.chats) S.chats=[];
+let inner = JSON.stringify(S);
+let bodyText = '{"data":' + inner + '}';
+let url = BASE_URL + "?id=eq." + ROW_ID;
+await fetch(url,{method:"PATCH",headers:HEADERS,body:bodyText});
+}catch(e){}
 }
 async function load(){
 try{
-let r=await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1&select=data",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-let j=await r.json();
-if(j&&j[0]&&j[0].data&&j[0].data.children&&j[0].data.children.length){
-S=Object.assign(S,j[0].data); if(!S.chats)S.chats=[];
-}else{
-let bak=localStorage.getItem("family_backup");
-if(bak){ try{ let b=JSON.parse(bak); if(b.children&&b.children.length){ S=b; alert("رجعت لك النسخة المحفوظة في جوالك ✅"); } }catch(e){} }
+const r=await fetch(BASE_URL+"?select=*",{headers:{apikey:API_KEY,Authorization:"Bearer "+API_KEY}});
+const j=await r.json();
+if(!j || !j[0]){
+S=makeEmpty();
+let inner2 = JSON.stringify(S);
+let bodyText2 = '{"data":' + inner2 + '}';
+await fetch(BASE_URL,{method:"POST",headers:HEADERS,body:bodyText2});
+let jj=await fetch(BASE_URL+"?select=*",{headers:{apikey:API_KEY,Authorization:"Bearer "+API_KEY}});
+let j2=await jj.json();
+if(j2 && j2[0]) ROW_ID=j2[0].id;
+} else {
+ROW_ID=j[0].id;
+if(!j[0].data || !j[0].data.kids){
+S=makeEmpty();
+await saveAll();
+} else S=j[0].data;
 }
-}catch(e){
-let bak=localStorage.getItem("family_backup");
-if(bak){ try{ S=JSON.parse(bak); }catch(e){} }
+ensureAvatars();
+if(!S.avatars) S.avatars={};
+if(!S.chats) S.chats=[];
+loaded=true;
+document.getElementById('syncStatus').innerText='✅ متصل مع كل الجوالات';
+renderLogin();
+if(document.getElementById('appScreen').style.display=='block') render();
+checkNewPending();
+}catch(e){ document.getElementById('syncStatus').innerText='خطأ: '+e.message; }
 }
-loaded=true; render();
+function key(k){return k+'_'+todayKey();}
+function dayPointsFor(k,dk){let arr=S.data[k+'_'+dk]||[];return arr.reduce((s,i)=>s+(S.tasks[i]?S.tasks[i].p:0),0);}
+function totalPoints(k){let total=0;for(let dkey in S.data){let parts=dkey.split('_');if(parts[0]!==k) continue;let dp=parts.slice(1).join('_');if(!isInThisWeek(dp)) continue;let arr=S.data[dkey]||[];total+=arr.reduce((s,i)=>s+(S.tasks[i]?S.tasks[i].p:0),0);}let w=getWeekInfo().weekKey;return total+(S.bonusPoints[k+'_'+w]||0);}
+function countRewards(name){return S.rewards.filter(r=>r.to==name && r.weekKey==getWeekInfo().weekKey).length;}
+function avatarHtml(k,size){ ensureAvatars(); if(S.avatars[k]) return `<img src="${S.avatars[k]}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover">`; return `<span style="font-size:${size-14}px">🧒</span>`; }
+function renderLogin(){ensureAvatars();document.getElementById('loginBtns').innerHTML=S.kids.map(k=>`<button class="loginBtn" onclick="selectUser('${k}')">${avatarHtml(k,44)}<b>${k}</b><span>➤</span></button>`).join('')+`<button class="loginBtn" onclick="selectUser('__parent')"><span style="font-size:24px">👨‍👩‍👧</span><b>بابا / ماما</b><span>➤</span></button>`;}
+function selectUser(k){selectedLogin=k;document.getElementById('pinBox').style.display='block';document.getElementById('pinTitle').innerText=k=='__parent'?'اكتب رمز بابا / ماما:':'اكتب رمز '+k+':';document.getElementById('pinInput').value='';document.getElementById('pinError').innerText='';document.getElementById('pinInput').focus();}
+function tryLogin(){if(!loaded){document.getElementById('pinError').innerText='انتظر ثواني لين يتصل...';return;}let pin=document.getElementById('pinInput').value.trim();if(selectedLogin=='__parent'){if(pin==(S.pins['__parent']||"9999")){isParent=true;showApp();}else{document.getElementById('pinError').innerText='الرمز غلط';}}else{let correct=S.pins[selectedLogin]||"0000";if(pin==correct){isParent=false;current=selectedLogin;showApp();}else{document.getElementById('pinError').innerText='الرمز غلط';}}}
+function showApp(){let now=new Date();viewDay=(now.getDay()+1)%7;document.getElementById('loginScreen').style.display='none';document.getElementById('appScreen').style.display='block';document.getElementById('parentTools').style.display=isParent?'block':'none';document.getElementById('kidSelectCard').style.display=isParent?'block':'none';document.getElementById('addKidRow').style.display=isParent?'flex':'none';document.getElementById('welcome').innerText=isParent?'اهلا بابا / ماما':'اهلا يا '+current+' 👋 هذه صفحتك';document.getElementById('myNamePin').innerText=isParent?'بابا / ماما':current;document.getElementById('todayBox').innerText='📅 اليوم: '+todayLabel()+' - مهام اليوم 28 نقطة';document.getElementById('weekBox').innerText=weekLabel()+' - النقاط تتصفر يوم السبت الجاي';render();}
+function logout(){document.getElementById('loginScreen').style.display='block';document.getElementById('appScreen').style.display='none';}
+function changeMyPin(){let v=document.getElementById('newPinInput').value.trim();if(v.length<4){alert('الرمز لازم 4 ارقام على الاقل');return;}let who=isParent?'__parent':current;S.pins[who]=v;document.getElementById('newPinInput').value='';saveAll();alert('تم ✅ صار رمزك الجديد: '+v);}
+function renderKids(){document.getElementById('kids').innerHTML=S.kids.map(k=>`<button onclick="current='${k}';render()" style="background:${k===current?'#FF8A00':'#FFF3E0'};color:${k===current?'white':'#333'};display:flex;align-items:center;gap:6px">${avatarHtml(k,28)} ${k} • ${totalPoints(k)} ⭐ • ${countRewards(k)} 🎁</button>`).join(' ');}
+function addKid(){let v=document.getElementById('newKid').value.trim();if(!v) return;S.kids.push(v);S.pins[v]="0000";current=v;document.getElementById('newKid').value='';S.activity.unshift({text:'بابا / ماما أضاف طفل جديد: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
+function findPending(kid,ti,ds){return S.pending.find(p=>p.kid==kid && p.date==ds && p.taskIdx==ti && p.status=='pending');}
+function setViewDay(d){viewDay=d;render();}
+function sendDone(i,withPhoto){if(dateKeyFrom(viewDate())!==todayKey()){alert('تقدر ترسل مهام اليوم فقط');return;}if(isParent){toggleDirect(i);return;}if(findPending(current,i,todayKey())){alert('انت ارسلت هالمهمة قبل، انتظر موافقة بابا / ماما ⏳');return;}if((S.data[key(current)]||[]).includes(i)){alert('هالمهمة مقبولة من قبل ✅');return;}if(withPhoto){pendingTaskIndex=i;document.getElementById('photoInput').click();return;}let newP={};newP.id=Date.now()+''+Math.random();newP.kid=current;newP.date=todayKey();newP.taskIdx=i;newP.taskName=S.tasks[i].n;newP.pts=S.tasks[i].p;newP.type='text';newP.photo='';newP.time=new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'});newP.status='pending';S.pending.push(newP);S.activity.unshift({text:current+' ارسل: خلصت مهمة '+S.tasks[i].n+' اليوم',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();render();alert('تم ارسالها ✅');}
+function onPhotoSelected(e){
+let file=e.target.files[0];
+if(!file || pendingTaskIndex===null) return;
+let reader=new FileReader();
+reader.onload=function(){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+let max=800; let w=img.width, h=img.height;
+if(w>h && w>max){h=h*max/w; w=max;}
+if(h>w && h>max){w=w*max/h; h=max;}
+canvas.width=w; canvas.height=h;
+canvas.getContext('2d').drawImage(img,0,0,w,h);
+let smallPhoto=canvas.toDataURL('image/jpeg',0.7);
+let newP2={};newP2.id=Date.now()+''+Math.random();newP2.kid=current;newP2.date=todayKey();newP2.taskIdx=pendingTaskIndex;newP2.taskName=S.tasks[pendingTaskIndex].n;newP2.pts=S.tasks[pendingTaskIndex].p;newP2.type='photo';newP2.photo=smallPhoto;newP2.time=new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'});newP2.status='pending';
+S.pending.push(newP2);
+S.activity.unshift({text:current+' ارسل: خلصت مهمة '+S.tasks[pendingTaskIndex].n+' اليوم مع صورة 📷',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});
+pendingTaskIndex=null;document.getElementById('photoInput').value='';saveAll();render();alert('تم ارسالها مع الصورة ✅');
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
 }
-async function save(){
-if(!loaded) return;
-localStorage.setItem("family_backup",JSON.stringify(S));
-try{
-await fetch(SUPABASE_URL+"/rest/v1/family_data?id=eq.1",{method:"PATCH",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({data:[STRIPPED]
-}catch(e){}
-render();
+function approvePending(id){let p=S.pending.find(x=>x.id==id);if(!p) return;let k=p.kid+'_'+p.date;if(!S.data[k]) S.data[k]=[];if(!S.data[k].includes(p.taskIdx)) S.data[k].push(p.taskIdx);p.status='approved';S.activity.unshift({text:'✅ بابا / ماما قبل مهمة '+p.kid+': '+p.taskName+' +'+p.pts+' نقطة',weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();render();alert('تم القبول ✅');}
+function rejectPending(id){let p=S.pending.find(x=>x.id==id);if(!p) return;if(!confirm('ترفض مهمة '+p.kid+': '+p.taskName+' ؟')) return;p.status='rejected';S.activity.unshift({text:'❌ بابا / ماما رفض مهمة '+p.kid+': '+p.taskName,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();render();}
+function deletePending(id){
+let p=S.pending.find(x=>x.id==id);
+if(!p) return;
+if(!confirm('تحذف طلب '+p.kid+': '+p.taskName+' ؟')) return;
+S.pending=S.pending.filter(x=>x.id!=id);
+S.activity.unshift({text:'🗑️ تم حذف طلب '+p.kid+': '+p.taskName,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});
+saveAll();render();
 }
-function render(){
-let loginList=document.getElementById("loginList");
-loginList.innerHTML="<b>اختر اسمك للدخول</b>"+(S.children.length?S.children.map((c,i)=>`<button class="loginBtn" onclick="loginChild(${i})">${avatarHTML(c)}<b>${esc(c.name)}</b><span>👉</span></button>`).join(""):"<div class='small'>لا يوجد أعضاء بعد - أضيفي أول عضو</div>");
-if(!current&&!isParent){document.getElementById("loginScreen").style.display="block";document.getElementById("appScreen").style.display="none";return;}
-document.getElementById("loginScreen").style.display="none";document.getElementById("appScreen").style.display="flex";document.getElementById("appScreen").style.flexDirection="column";
-document.getElementById("headerTitle").textContent=isParent?"👨‍👩‍👧 لوحة الأب / الأم":"🌟 أهلاً "+(current?current.name:"");
-document.getElementById("headerSub").textContent=isParent?"إدارة المهام والمكافآت والشات":"أنجز مهامك واجمع النقاط!";
-renderMain();renderChat();
+function toggleDirect(i){let k=viewKey(current);if(!S.data[k]) S.data[k]=[];let idx=S.data[k].indexOf(i);if(idx>-1) S.data[k].splice(idx,1);else S.data[k].push(i);saveAll();}
+function resetDay(){if(!isParent){alert('الطفل ما يقدر يصفر، بابا / ماما فقط');return;}if(!confirm('تصفر مهام اليوم المعروض فقط؟')) return;S.data[viewKey(current)]=[];saveAll();}
+function addPoints(n){let w=getWeekInfo().weekKey;let bk=current+'_'+w;if(!S.bonusPoints[bk]) S.bonusPoints[bk]=0;S.bonusPoints[bk]+=n;if(S.bonusPoints[bk]<0) S.bonusPoints[bk]=0;S.activity.unshift({text:n>0?'بابا / ماما أضاف '+n+' نقطة لـ '+current+' ⭐':'بابا / ماما خصم '+Math.abs(n)+' نقطة من '+current,weekKey:w,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
+function addCustomPoints(){let v=parseInt(document.getElementById('customPts').value);if(isNaN(v)||v==0) return;document.getElementById('customPts').value='';addPoints(v);}
+function resetPoints(){if(!confirm('تصفر نقاط '+current+' لهذا الأسبوع؟')) return;for(let dkey in S.data){let parts=dkey.split('_');if(parts[0]===current){let dp=parts.slice(1).join('_');if(isInThisWeek(dp)) delete S.data[dkey];}}let w=getWeekInfo().weekKey;S.bonusPoints[current+'_'+w]=0;S.pending=S.pending.filter(p=>!(p.kid==current && p.status=='pending'));S.activity.unshift({text:'بابا / ماما صفر نقاط '+current+' لهذا الأسبوع',weekKey:w,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
+function addTaskByParent(){let v=document.getElementById('newTaskInput').value.trim();if(!v) return;S.tasks.push({n:v,p:2});document.getElementById('newTaskInput').value='';S.activity.unshift({text:'بابا / ماما أضاف مهمة يومية جديدة: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();alert('تمت الإضافة ✅');}
+function deleteTaskByParent(i){if(!confirm('تحذف هالمهمة؟')) return;let name=S.tasks[i].n;S.tasks.splice(i,1);for(let dkey in S.data){S.data[dkey]=S.data[dkey].filter(x=>x!==i).map(x=>x>i?x-1:x);}S.pending=S.pending.filter(p=>p.taskIdx!==i);S.activity.unshift({text:'بابا / ماما حذف مهمة: '+name,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
+function giveReward(){let v=document.getElementById('rewardInput').value.trim();if(!v) return;S.rewards.push({to:current,from:'بابا / ماما',text:v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});S.activity.unshift({text:'🎁 بابا / ماما أعطى '+current+' مكافأة: '+v,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});document.getElementById('rewardInput').value='';saveAll();alert('تم! 🎁');}
+function deleteReward(i){if(!confirm('تحذف هالمكافأة؟')) return;let r=S.rewards[i];S.rewards.splice(i,1);S.activity.unshift({text:'بابا / ماما حذف مكافأة كانت لـ '+r.to+': '+r.text,weekKey:getWeekInfo().weekKey,time:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});saveAll();}
+function pickAvatar(k){ avatarFor=k; document.getElementById('avatarInput').click(); }
+function onAvatarSelected(e){
+let file=e.target.files[0];
+if(!file || !avatarFor) return;
+let reader=new FileReader();
+reader.onload=function(){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+let max=300; let w=img.width, h=img.height;
+let s=Math.min(max/w, max/h);
+canvas.width=w*s; canvas.height=h*s;
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+let small=canvas.toDataURL('image/jpeg',0.8);
+ensureAvatars();
+S.avatars[avatarFor]=small;
+avatarFor=null; document.getElementById('avatarInput').value=''; saveAll(); render(); alert('تم حفظ صورة '+ ' ✅');
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
 }
+function removeAvatar(k){ if(!confirm('تحذف صورة '+k+' ؟')) return; ensureAvatars(); delete S.avatars[k]; saveAll(); render(); }
 function renderChat(){
-let el=document.getElementById("chatList");if(!el)return;
-if(!S.chats||!S.chats.length){el.innerHTML="<div class='small'>لا توجد رسائل بعد - كوني أول من يرسل 💬</div>";return;}
-let me=isParent?"الأب / الأم":(current?current.name:"");
-el.innerHTML=S.chats.slice(-50).map(m=>`<div class="msg ${m.sender===me?'mine':'other'}"><b>${esc(m.sender)}</b>${esc(m.text)}<small>${m.time||""}</small></div>`).join("");
+let el=document.getElementById('chatList'); if(!el) return;
+if(!S.chats) S.chats=[];
+if(!S.chats.length){ el.innerHTML="<div class='small'>لا توجد رسائل بعد - كوني أول من يرسل 💬</div>"; return; }
+let me=isParent?'بابا / ماما':current;
+el.innerHTML=S.chats.slice(-50).map(m=>`<div class="msg ${m.sender===me?'mine':'other'}"><b>${m.sender}</b>${m.text}<small>${m.time||""}</small></div>`).join("");
 el.scrollTop=el.scrollHeight;
 }
-async function sendChat(){
-let inp=document.getElementById("chatInput");let txt=inp.value.trim();if(!txt)return;
-let me=isParent?"الأب / الأم":(current?current.name:"");
-if(!S.chats)S.chats=[];
+function sendChat(){
+let inp=document.getElementById('chatInput'); let txt=inp.value.trim(); if(!txt) return;
+let me=isParent?'بابا / ماما':current;
+if(!S.chats) S.chats=[];
 S.chats.push({sender:me,text:txt,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})});
-inp.value="";await save();
+inp.value=""; saveAll(); renderChat();
 }
-function addMember(){
-let n=document.getElementById("newName").value.trim();if(!n)return alert("اكتبي الاسم");
-let pin=document.getElementById("newPin").value.trim();
-S.children.push({name:n,pin:pin,points:0,avatar:newAvatarData||"",emoji:"👧",tasksDone:{}});
-document.getElementById("newName").value="";document.getElementById("newPin").value="";newAvatarData="";document.getElementById("newAvatarPreview").innerHTML="";save();
+function render(){
+if(isParent) renderKids();
+let todayIdx=(new Date().getDay()+1)%7;
+document.getElementById('weekTabs').innerHTML=DAY_NAMES.map((n,i)=>`<div class="tab ${i===viewDay?'active':''} ${i===todayIdx?'today':''}" onclick="setViewDay(${i})">${n}${i===todayIdx?' • اليوم':''}</div>`).join('');
+let myPending=S.pending.filter(p=>p.status=='pending' && p.date==todayKey() && (isParent || p.kid==current));
+document.getElementById('pendingCard').style.display=myPending.length>0?'block':'none';
+document.getElementById('pendingList').innerHTML=myPending.map(p=>`<div class="pendingCard"><b>${p.kid} - ${p.taskName} - ${p.pts} نقطة</b><br><span style="font-size:12px;color:#777">${p.type=='photo'?'📷 مع صورة اثبات':'✅ بدون صورة'} • ${p.time}</span>${p.photo?`<img src="${p.photo}">`:''}${isParent?`<div style="display:flex;gap:8px;margin-top:10px"><button class="approveBtn" style="flex:1" onclick="approvePending('${p.id}')">قبول ✅ +${p.pts}</button><button class="rejectBtn" style="flex:1" onclick="rejectPending('${p.id}')">رفض ❌</button><button style="flex:1;background:#111;color:#fff;padding:10px 14px" onclick="deletePending('${p.id}')">حذف 🗑️</button></div>`:`<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><div style="font-size:13px;color:#B45309;flex:1">⏳ بانتظار موافقة بابا / ماما</div><button style="background:#111;color:#fff;padding:7px 10px;font-size:13px" onclick="deletePending('${p.id}')">حذف طلبي 🗑️</button></div>`}</div>`).join('');
+if(isParent){ document.getElementById('avatarList').innerHTML=S.kids.map(k=>`<div class="avatarRow">${avatarHtml(k,44)}<b style="flex:1">${k}</b><button class="smallBtn" style="background:#22C55E;color:#fff" onclick="pickAvatar('${k}')">تغيير صورة 📸</button><button class="smallBtn" onclick="removeAvatar('${k}')">حذف</button></div>`).join(''); }
+document.getElementById('totalBox').innerHTML='💰 <b>مجموع نقاطك هذا الأسبوع: '+totalPoints(current)+' ⭐</b><br><span style="font-size:12px;color:#666">نقاط '+DAY_NAMES[viewDay]+': '+dayPointsFor(current,dateKeyFrom(viewDate()))+' - تنجمع من السبت للجمعة</span>';
+document.getElementById('kidName').innerHTML=avatarHtml(current,28)+' 🌟 '+current+' • مكافآتي: '+countRewards(current)+' 🎁';
+document.getElementById('ptsKidName').innerText=current;
+let w=getWeekInfo().weekKey;document.getElementById('bonusVal').innerText=(S.bonusPoints[current+'_'+w]||0);
+let done=S.data[viewKey(current)]||[];let dayTotal=S.tasks.reduce((s,t)=>s+t.p,0);let sum=done.reduce((s,i)=>s+(S.tasks[i]?S.tasks[i].p:0),0);
+document.getElementById('dayPoints').innerText=sum+' / '+dayTotal+' نقطة '+DAY_NAMES[viewDay];
+document.getElementById('bar').style.width=(dayTotal?sum/dayTotal*100:0)+'%';
+document.getElementById('weekTotal').innerText='مجموع الأسبوع: '+totalPoints(current)+' نقطة | نقاط '+DAY_NAMES[viewDay]+': '+sum;
+let myReward=S.rewards.filter(r=>r.to==current && r.weekKey==getWeekInfo().weekKey).slice(-1)[0];
+document.getElementById('rewardTitle').innerText=myReward?'🎉 عندك مكافأة!':'🎁 مكافأتك';
+document.getElementById('rewardText').innerText=myReward?myReward.text:'اجمع نقاطك طول الأسبوع، وبابا / ماما يعطونك مكافأة هنا';
+document.getElementById('tasks').innerHTML=S.tasks.map((t,i)=>{let isDone=done.includes(i);let pend=findPending(current,i,dateKeyFrom(viewDate()));let cls=isDone?'done':pend?'pending':'';let btns='';if(isParent){btns=`<button class="smallBtn" onclick="event.stopPropagation();toggleDirect(${i})">${isDone?'الغاء ✓':'تم'}</button>`;}else if(isDone){btns=`<span style="font-size:13px;color:#16A34A;font-weight:bold">✅ مقبولة +${t.p}</span>`;}else if(pend){btns=`<span style="font-size:13px;color:#B45309;font-weight:bold">⏳ بانتظار الموافقة</span>`;}else{btns=`<button class="smallBtn" style="background:#22C55E;color:#fff" onclick="event.stopPropagation();sendDone(${i},false)">خلصتها ✅</button><button class="smallBtn" style="background:#F97316;color:#fff" onclick="event.stopPropagation();sendDone(${i},true)">خلصتها + صورة 📷</button>`;}return `<div class="task ${cls}"><b>${t.n}</b><span class="points">${t.p} نقاط</span>${btns}${isParent?`<button class="delBtn" onclick="event.stopPropagation();deleteTaskByParent(${i})">حذف ✕</button>`:''}</div>`;}).join('');
+document.getElementById('rewardsList').innerHTML=(S.rewards.length==0 && S.activity.length==0)?'<div style="color:#888;font-size:13px;margin-top:8px">لا توجد مكافآت بعد.</div>':S.activity.filter(a=>!a.weekKey || a.weekKey==getWeekInfo().weekKey).slice(0,10).map(a=>`<div class="rewardItem"><div><b>${a.text}</b><div style="font-size:11px;color:#888">${a.time}</div></div></div>`).join('')+S.rewards.filter(r=>r.weekKey==getWeekInfo().weekKey).slice().reverse().map(r=>{let real=S.rewards.indexOf(r);return `<div class="rewardItem"><div><b>🎁 بابا / ماما أعطى ${r.to}</b><br>${r.text}<div style="font-size:11px;color:#888">${r.time}</div></div>${isParent?`<button onclick="deleteReward(${real})">حذف</button>`:''}</div>`;}).join('');
+let sorted=[...S.kids].sort((a,b)=>totalPoints(b)-totalPoints(a));
+document.getElementById('leaderboard').innerHTML=sorted.map((k,idx)=>`<div class="leader"><span style="display:flex;align-items:center;gap:8px">${avatarHtml(k,36)} ${idx==0?'🥇':idx==1?'🥈':idx==2?'🥉':'⭐'} ${k} ${k==current?' (انت)':''}</span><span><b>${totalPoints(k)} نقطة</b> • ${countRewards(k)} مكافأة 🎁</span></div>`).join('');
+renderChat();
 }
-function loginChild(i){
-let c=S.children[i];
-if(c.pin){let p=prompt("ادخل الرمز لـ "+c.name);if(p!==c.pin)return alert("الرمز خطأ");}
-current=c;isParent=false;currentTab="all";render();
-}
-function parentLogin(){
-if(document.getElementById("parentPin").value!==S.parentPin)return alert("الرمز خطأ");
-isParent=true;current=null;render();
-}
-function logout(){current=null;isParent=false;render();}
-function refreshData(){load();}
-function renderMain(){
-let m=document.getElementById("main");if(!m)return;
-let html="";
-if(isParent){
-html+=`<div class="card"><b>👧 إدارة الأطفال</b><div id="childList"></div><div class="child"><input id="pChildName" placeholder="اسم الطفل"><button class="btn-add" onclick="parentAddChild()">إضافة</button></div></div>`;
-html+=`<div class="card"><b>📝 إضافة مهمة</b><div class="child"><input id="pTaskName" placeholder="اسم المهمة"><input id="pTaskPts" type="number" value="10" style="max-width:80px"><button class="btn-add" onclick="parentAddTask()">إضافة</button></div><div id="parentTasks"></div></div>`;
-html+=`<div class="card"><b>🎁 إضافة مكافأة</b><div class="child"><input id="pRewardName" placeholder="اسم المكافأة"><input id="pRewardPts" type="number" value="100" style="max-width:80px"><button class="btn-add" onclick="parentAddReward()">إضافة</button></div><div id="parentRewards"></div></div>`;
-html+=`<div class="card"><b>🔑 رمز الأب / الأم</b><div class="child"><input id="pPin" value="${S.parentPin}"><button class="btn-add" onclick="S.parentPin=document.getElementById('pPin').value;save();alert('تم')">حفظ</button></div></div>`;
-m.innerHTML=html;
-document.getElementById("childList").innerHTML=S.children.map((c,i)=>`<div class="leader"><span style="display:flex;gap:8px;align-items:center">${avatarHTML(c)}<b>${esc(c.name)}</b></span><span>⭐ ${c.points||0}</span><button class="delBtn" onclick="S.children.splice(${i},1);save()">حذف</button></div>`).join("");
-document.getElementById("parentTasks").innerHTML=S.tasks.map((t,i)=>`<div class="task"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span><button class="delBtn" onclick="S.tasks.splice(${i},1);save()">حذف</button></div>`).join("");
-document.getElementById("parentRewards").innerHTML=S.rewards.map((r,i)=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button class="delBtn" onclick="S.rewards.splice(${i},1);save()">حذف</button></div>`).join("");
-return;
-}
-let c=current;if(!c)return;
-let today=todayStr();
-let doneToday=S.tasks.filter(t=>c.tasksDone&&c.tasksDone[t.name+"_"+today]).length;
-let total=S.tasks.length||1;
-html+=`<div class="todayBox">📅 مهام اليوم: ${doneToday} / ${total}</div>`;
-html+=`<div class="totalBox"><div style="font-size:26px">⭐ ${c.points||0} نقطة</div><div class="small">نقاطك الكلية</div></div>`;
-html+=`<div class="tabs"><div class="tab ${currentTab==='all'?'active':''}" onclick="currentTab='all';render()">الكل</div><div class="tab ${currentTab==='today'?'active':''}" onclick="currentTab='today';render()">اليوم</div><div class="tab ${currentTab==='done'?'active':''}" onclick="currentTab='done';render()">منجزة</div></div>`;
-let list=S.tasks.filter(t=>{let k=t.name+"_"+today;let d=!!(c.tasksDone&&c.tasksDone[k]);if(currentTab==='today')return !d;if(currentTab==='done')return d;return true;});
-html+=`<div class="card"><b>📋 مهامي</b>${list.length?list.map(t=>{let k=t.name+"_"+today;let d=!!(c.tasksDone&&c.tasksDone[k]);return `<div class="task ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="toggleTask('${esc(t.name)}')" style="width:22px;height:22px"><b>${esc(t.name)}</b><span class="points">${t.points} نقطة</span></div>`}).join(""):"<div class='small'>لا توجد مهام</div>"}`;
-html+=`<div class="progress"><div class="bar" style="width:${Math.round(doneToday/total*100)}%"></div></div><div class="small">${Math.round(doneToday/total*100)}% من مهام اليوم</div></div>`;
-html+=`<div class="rewardBig">🏆 لو وصلتي ${S.weeklyGoal} نقطة لك مفاجأة!</div>`;
-html+=`<div class="card"><b>🎁 المكافآت</b>${S.rewards.length?S.rewards.map(r=>`<div class="rewardItem"><span>${esc(r.name)} - ${r.points} نقطة</span><button onclick="claimReward('${esc(r.name)}',${r.points})" style="background:#FF8A00;color:white">استبدال</button></div>`).join(""):"<div class='small'>لا توجد مكافآت بعد</div>"}</div>`;
-html+=`<div class="card"><b>🏆 لوحة الشرف</b>${[...S.children].sort((a,b)=>(b.points||0)-(a.points||0)).map((x,i)=>`<div class="leader"><span>${i+1}. ${esc(x.name)}</span><span>⭐ ${x.points||0}</span></div>`).join("")}</div>`;
-m.innerHTML=html;
-}
-function toggleTask(name){
-let c=current;if(!c)return;let k=name+"_"+todayStr();
-if(!c.tasksDone)c.tasksDone={};
-let t=S.tasks.find(x=>x.name===name);if(!t)return;
-if(c.tasksDone[k]){delete c.tasksDone[k];c.points=Math.max(0,(c.points||0)-t.points);}else{c.tasksDone[k]=true;c.points=(c.points||0)+t.points;}
-save();
-}
-function claimReward(name,pts){
-if((current.points||0)<pts)return alert("نقاطك ما تكفي");
-current.points-=pts;save();alert("مبروك! طلبتي: "+name);
-}
-function parentAddChild(){let v=document.getElementById("pChildName").value.trim();if(!v)return;S.children.push({name:v,pin:"",points:0,avatar:"",emoji:"👧",tasksDone:{}});save();}
-function parentAddTask(){let n=document.getElementById("pTaskName").value.trim();let p=parseInt(document.getElementById("pTaskPts").value)||10;if(!n)return;S.tasks.push({name:n,points:p});save();}
-function parentAddReward(){let n=document.getElementById("pRewardName").value.trim();let p=parseInt(document.getElementById("pRewardPts").value)||100;if(!n)return;S.rewards.push({name:n,points:p});save();}
-document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
-document.getElementById("newAvatarFile").addEventListener("change",e=>{
-let f=e.target.files[0];if(!f)return;
-let r=new FileReader();r.onload=()=>{newAvatarData=r.result;document.getElementById("newAvatarPreview").innerHTML='<img src="'+r.result+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover">';};r.readAsDataURL(f);
-});
 load();
+setInterval(load,8000);
 </script>
 </body>
 </html>
