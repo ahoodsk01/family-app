@@ -9,7 +9,6 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:#FFF7ED;padding:15px;color:#333}
-/* ===== صفحة الدخول ===== */
 .loginWrap{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
 .loginHeader{background:linear-gradient(135deg,#FF8A00,#FF6B9D,#6C5CE7);color:white;padding:30px 20px;border-radius:28px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 .loginHeader h1{margin:0;font-size:34px}
@@ -19,7 +18,6 @@ body{margin:0;background:#FFF7ED;padding:15px;color:#333}
 .loginBtn b{flex:1;text-align:right}
 .pinInput{width:100%;padding:16px;border-radius:14px;border:2px solid #FFE0B2;font-size:18px;text-align:center;letter-spacing:6px}
 .btn-add{background:#FF8A00;color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
-/* ===== صفحة التطبيق ===== */
 .header{background:linear-gradient(135deg,#FF8A00,#FFB347);color:white;padding:20px;border-radius:20px;text-align:center}
 .header h1{margin:0;font-size:26px}
 .card{background:white;border-radius:18px;padding:15px;margin-top:15px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
@@ -62,8 +60,6 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 </style>
 </head>
 <body>
-
-<!-- ============ صفحة 1: الدخول ============ -->
 <div id="loginScreen" class="loginWrap">
 <div class="loginHeader"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية • نقاط تتجمع • مكافآت حلوة</p><p style="font-size:13px;margin-top:10px">📅 من السبت للجمعة - تتصفر كل سبت</p></div>
 <div class="loginCard"><b style="font-size:18px">👧👦 من انت؟ اختر اسمك</b><div id="loginBtns"></div>
@@ -72,21 +68,15 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 <div style="text-align:center;color:#999;font-size:12px;margin-top:8px">خالد 1111 • ريما 2222 • رفيف 3333 • تميم 4444 • بابا / ماما 9999<br>تقدر تغير رمزك من داخل التطبيق</div>
 </div>
 </div>
-
-<!-- ============ صفحة 2: التطبيق ============ -->
 <div id="appScreen" style="display:none">
 <div class="header"><h1>🌟 عائلتي 🌟</h1><p>مهام يومية - النقاط تتصفر كل أسبوع</p></div>
 <div style="text-align:center;margin-top:10px"><button onclick="logout()" style="background:none;color:#888;text-decoration:underline">خروج / تغيير المستخدم</button><div id="welcome" style="font-weight:bold;margin-top:4px"></div></div>
 <div class="todayBox" id="todayBox"></div>
 <div class="weekBox" id="weekBox"></div>
 <div class="totalBox" id="totalBox"></div>
-
 <div class="card" id="kidSelectCard"><b>👧👦 الأطفال:</b><div id="kids" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div><div class="child" id="addKidRow"><input id="newKid" placeholder="اسم الطفل الجديد..."><button class="btn-add" onclick="addKid()">إضافة +</button></div></div>
-
 <div class="tabs" id="weekTabs"></div>
-
 <div class="card" id="pendingCard" style="display:none"><b>⏳ طلبات بانتظار موافقة بابا / ماما</b><div id="pendingList"></div></div>
-
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center"><b id="kidName">اختر طفل</b><span class="points" id="dayPoints">0 / 28 نقطة</span></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
@@ -95,11 +85,8 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 <button class="reset" onclick="resetDay()">🔄 إعادة تعيين مهام اليوم المعروض فقط</button>
 <div style="font-size:12px;color:#888;text-align:center;margin-top:6px">تقدر تتصفح أيام الأسبوع فوق، بس ترسل المهام ليوم اليوم فقط</div>
 </div>
-
 <div class="rewardBig"><h2 id="rewardTitle">🎁 مكافأتك</h2><p id="rewardText">اجمع نقاطك</p></div>
-
 <div class="card"><b>🔐 رقمي السري</b><div class="pinBox2"><div style="font-size:13px;color:#666">انت الحين: <b id="myNamePin"></b></div><div class="child"><input id="newPinInput" type="password" inputmode="numeric" placeholder="اكتب رقمك السري الجديد..."><button class="btn-add" style="background:#22C55E" onclick="changeMyPin()">حفظ رقمي الجديد ✅</button></div></div></div>
-
 <div class="card" id="parentTools" style="display:none">
 <b>👨‍👩‍👧 تحكم بابا / ماما - النقاط والمكافآت والمهام</b>
 <div style="font-size:13px;margin-top:10px">⭐ التحكم بنقاط <b id="ptsKidName"></b> هذا الأسبوع - النقاط الإضافية: <b id="bonusVal">0</b></div>
@@ -111,10 +98,8 @@ button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:poi
 <hr style="border:0;border-top:1px solid #eee;margin:16px 0"><b>📋 التحكم بالمهام اليومية</b>
 <div class="child"><input id="newTaskInput" placeholder="أضف مهمة يومية جديدة للكل..."><button class="btn-add" onclick="addTaskByParent()">إضافة +</button></div>
 </div>
-
 <div class="card"><b>🏆 الصفحة الرئيسية - هذا الأسبوع</b><div id="rewardsList"></div><h4 style="margin:16px 0 0">📊 كم جمع كل واحد هذا الأسبوع؟</h4><div id="leaderboard"></div></div>
 </div>
-
 <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="onPhotoSelected(event)">
 <script>
 const firebaseConfig = {apiKey:"AIzaSyCAx6oFiZtMlViaDPN-KNw1Z5GVxJlBP8g",authDomain:"family-app-b182b.firebaseapp.com",databaseURL:"https://family-app-b182b-default-rtdb.firebaseio.com",projectId:"family-app-b182b",storageBucket:"family-app-b182b.firebasestorage.app",messagingSenderId:"268020827445",appId:"1:268020827445:web:304b81cccee2ad1a8f387c",measurementId:"G-YPGS5PEH0Q"};
@@ -136,12 +121,12 @@ function weekLabel(){ let w=getWeekInfo(); let f=(d)=>d.toLocaleDateString('ar-S
 function isInThisWeek(dateStr){ let parts=dateStr.split('-'); let d=new Date(parts[0],parts[1]-1,parts[2]); d.setHours(0,0,0,0); let w=getWeekInfo(); return d>=w.sat && d<=w.fri; }
 function viewDate(){ let w=getWeekInfo(); let d=new Date(w.sat); d.setDate(w.sat.getDate()+viewDay); return d; }
 function viewKey(k){ return k+'_'+dateKeyFrom(viewDate()); }
-function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data function saveAll(){ ref.set({tasks:TASKS,pins:PINS,kids:kids,data:data,rewards:rewards,activity:activity,bonusPoints:bonusPoints,pending:pending}); }
+function saveAll(){let o={};o.tasks=TASKS;o.pins=PINS;o.kids=kids;o.data=data;o.rewards=rewards;o.activity=activity;o.bonusPoints=bonusPoints;o.pending=pending;ref.set(o);}
 ref.on('value',(snap)=>{ let v=snap.val(); if(!v){ saveAll(); loaded=true; document.getElementById('syncStatus').innerText='✅ متصل'; renderLogin(); return; } TASKS=v.tasks||[...DEFAULT_TASKS]; PINS=v.pins||{...DEFAULT_PINS}; kids=v.kids||["خالد","ريما","رفيف","تميم"]; data=v.data||{}; rewards=v.rewards||[]; activity=v.activity||[]; bonusPoints=v.bonusPoints||{}; pending=v.pending||[]; if(!kids.includes(current)) current=kids[0]; loaded=true; document.getElementById('syncStatus').innerText='✅ متصل مع كل الجوالات'; renderLogin(); if(document.getElementById('appScreen').style.display=='block') render(); });
 function key(k){return k+'_'+todayKey()}
-function dayPointsFor(k,dateKeyStr){ let arr=data[k+'_'+dateKeyStr]||[]; return arr.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0); }
+function dayPointsFor(k,dateKeyStr){ let arr=data[k+'_'+dateKeyStr]||[]; let s=0; for(let i of arr){ if(TASKS[i]) s+=TASKS[i].p; } return s; }
 function dayPoints(k){ return dayPointsFor(k,todayKey()); }
-function totalPoints(k){ let total=0; for(let dkey in data){ let parts=dkey.split('_'); if(parts[0]!==k) continue; let datePart=parts.slice(1).join('_'); if(!isInThisWeek(datePart)) continue; let arr=data[dkey]||[]; total+=arr.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0); } let w=getWeekInfo().weekKey; return total+(bonusPoints[k+'_'+w]||0); }
+function totalPoints(k){ let total=0; for(let dkey in data){ let parts=dkey.split('_'); if(parts[0]!==k) continue; let datePart=parts.slice(1).join('_'); if(!isInThisWeek(datePart)) continue; let arr=data[dkey]||[]; for(let i of arr){ if(TASKS[i]) total+=TASKS[i].p; } } let w=getWeekInfo().weekKey; return total+(bonusPoints[k+'_'+w]||0); }
 function countRewardsThisWeek(name){ return rewards.filter(r=>r.to==name && r.weekKey==getWeekInfo().weekKey).length; }
 function countRewards(name){ return countRewardsThisWeek(name); }
 function renderLogin(){ document.getElementById('loginBtns').innerHTML = kids.map((k)=>`<button class="loginBtn" onclick="selectUser('${k}')"><span style="font-size:24px">🧒</span><b>${k}</b><span>➤</span></button>`).join('') + `<button class="loginBtn" onclick="selectUser('__parent')"><span style="font-size:24px">👨‍👩‍👧</span><b>بابا / ماما</b><span>➤</span></button>`; }
@@ -178,7 +163,7 @@ document.getElementById('totalBox').innerHTML='💰 <b>مجموع نقاطك ه�
 document.getElementById('kidName').innerText='🌟 '+current+' • مكافآتي: '+countRewards(current)+' 🎁';
 document.getElementById('ptsKidName').innerText=current;
 let w=getWeekInfo().weekKey; document.getElementById('bonusVal').innerText=(bonusPoints[current+'_'+w]||0);
-let done=data[viewKey(current)]||[]; let dayTotal=TASKS.reduce((s,t)=>s+t.p,0); let sum=done.reduce((s,i)=>s+(TASKS[i]?TASKS[i].p:0),0);
+let done=data[viewKey(current)]||[]; let dayTotal=0; for(let t of TASKS){ dayTotal+=t.p; } let sum=0; for(let i of done){ if(TASKS[i]) sum+=TASKS[i].p; }
 document.getElementById('dayPoints').innerText=sum+' / '+dayTotal+' نقطة '+DAY_NAMES[viewDay];
 document.getElementById('bar').style.width=(dayTotal?sum/dayTotal*100:0)+'%';
 document.getElementById('weekTotal').innerText='مجموع الأسبوع: '+totalPoints(current)+' نقطة | نقاط '+DAY_NAMES[viewDay]+': '+sum;
@@ -193,4 +178,4 @@ document.getElementById('leaderboard').innerHTML = sorted.map((k,idx)=>`<div cla
 renderLogin();
 </script>
 </body>
-</html> 
+</html>
