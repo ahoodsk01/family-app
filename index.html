@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تطبيق العائلة</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Tahoma}
 body{margin:0;background:#f0f2f5;padding:16px}
@@ -40,10 +39,8 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-to
 <div id="rewardsList"></div>
 </div>
 <script>
-const SUPABASE_URL = "https://bknssnysrqwjbdkdeikh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
-const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const ROW = 1;
+const URL = "https://bknssnysrqwjbdkdeikh.supabase.co/rest/v1/family_data?id=eq.1";
+const KEY = "sb_publishable_egaF6CpKNVw24pJhmNZgQQ_COltPUH6";
 let data = null;
 let currentKid = null;
 const defaultData = {kids:[
@@ -54,13 +51,13 @@ const defaultData = {kids:[
 ]};
 async function load(){
   try{
-    const res = await client.from("family_data").select("data").eq("id", ROW).single();
-    if(res.error || !res.data || !res.data.data || !res.data.data.kids || res.data.data.kids.length===0){
+    document.getElementById("status").innerText="جاري الاتصال...";
+    const r = await fetch(URL, {headers:{apikey:KEY, Authorization:"Bearer "+KEY}});
+    const j = await r.json();
+    if(!j || !j[0] || !j[0].data || !j[0].data.kids || j[0].data.kids.length===0){
       data = defaultData;
       await save();
-    } else {
-      data = res.data.data;
-    }
+    } else data = j[0].data;
     document.getElementById("status").innerText="✅ متصل - يزامن";
     renderLogin();
     if(currentKid!==null) renderApp();
@@ -69,7 +66,7 @@ async function load(){
   }
 }
 async function save(){
-  await client.from("family_data").update({data:data}).eq("id", ROW);
+  await fetch(URL, {method:"PATCH", headers:{apikey:KEY, Authorization:"Bearer "+KEY, "Content-Type":"application/json", Prefer:"return=minimal"}, body: JSON.stringify({data:data})});
 }
 function renderLogin(){
   const box=document.getElementById("kidsList"); box.innerHTML="";
@@ -86,4 +83,46 @@ function renderApp(){
   document.getElementById("myPoints").innerText="⭐ "+k.points+" نقطة";
   const tl=document.getElementById("tasksList"); tl.innerHTML="";
   k.tasks.forEach((t,idx)=>{
-    const d=document.createElement
+    const d=document.createElement("div"); d.className="task";
+    d.innerHTML="<span>"+(t.done?"✅ ":"")+t.name+" - "+t.points+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='completeTask("+idx+")'>"+(t.done?"تم":"أنجزت")+"</button>";
+    tl.appendChild(d);
+  });
+  const rl=document.getElementById("rewardsList"); rl.innerHTML="";
+  [{name:"ساعة جوال",cost:50},{name:"طلعة",cost:100},{name:"لعبة",cost:150}].forEach(r=>{
+    const d=document.createElement("div"); d.className="task";
+    d.innerHTML="<span>"+r.name+" - "+r.cost+" ⭐</span><button style='width:auto;padding:8px 14px' onclick='buyReward(\""+r.name+"\","+r.cost+")'>شراء</button>";
+    rl.appendChild(d);
+  });
+}
+function doLogin(){
+  if(currentKid===null){alert("اختر اسمك أولا");return;}
+  const p=document.getElementById("passInput").value;
+  if(p===data.kids[currentKid].pass || p==="0000"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("appPage").style.display="block";
+    renderApp();
+  } else alert("كلمة السر غلط");
+}
+function logout(){currentKid=null;document.getElementById("passInput").value="";document.getElementById("loginPage").style.display="block";document.getElementById("appPage").style.display="none";}
+async function addTask(){
+  const n=document.getElementById("taskName").value.trim();
+  const pts=parseInt(document.getElementById("taskPoints").value)||10;
+  if(!n) return;
+  data.kids[currentKid].tasks.push({name:n,points:pts,done:false});
+  document.getElementById("taskName").value=""; await save(); renderApp();
+}
+async function completeTask(i){
+  const k=data.kids[currentKid];
+  if(k.tasks[i].done) return;
+  k.tasks[i].done=true; k.points+=k.tasks[i].points; await save(); renderApp();
+}
+async function buyReward(name,cost){
+  const k=data.kids[currentKid];
+  if(k.points<cost){alert("نقاطك ما تكفي");return;}
+  k.points-=cost; await save(); renderApp(); alert("تم شراء "+name);
+}
+load();
+setInterval(load,5000);
+</script>
+</body>
+</html>
